@@ -1,0 +1,1062 @@
+/* =========================================================
+   Choosing a Daily Training Route – Israeli Guide Dog Center
+   Main stylesheet (loaded after Bootstrap RTL)
+   ========================================================= */
+
+/* ---------- Fonts ---------- */
+/* Gveret Levin (Alef Alef Alef, SIL OFL – see assets/fonts/OFL.txt), self-hosted.
+   Falls back to Heebo (Google Fonts), then the system sans-serif. */
+@font-face {
+  font-family: "Gveret Levin";
+  src: local("Gveret Levin"), url("assets/fonts/GveretLevin-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Brand palette – sampled from the official logo (assets/logo.jpeg).
+     The logo orange/yellow fail 3:1 on white, so they are decorative only;
+     text and interactive controls use --color-primary-dark (5.75:1). */
+  --color-bg: #FFFFFF;                /* Background */
+  --color-surface: #FFF6E6;           /* Warm cream tint of the logo yellow */
+  --color-primary: #EE7421;           /* Primary: logo orange (decorative stripes/borders) */
+  --color-primary-dark: #A84A0B;      /* Accessible orange: text, buttons, controls */
+  --color-primary-darker: #8A3C08;    /* Hover / active state */
+  --color-secondary: #F9B800;         /* Secondary: logo yellow (accents, dark text only) */
+  --color-earth: #7A3A0A;
+  --color-footer: #4A2A10;
+  --color-footer-divider: rgba(255, 255, 255, 0.3);
+
+  /* Derived tones */
+  --color-text: #2B2118;
+  --color-text-muted: #5A4C40;        /* Also the default control border (8.26:1) */
+  --color-border: #F0DCC0;            /* Decorative card borders only */
+  --color-border-strong: #9C7A52;     /* Borders of interactive / meaningful areas (3.95:1) */
+  --color-primary-soft: #FDEBDC;
+  --color-slate: #4A4D5E;
+  --color-park: #DCEBD2;
+  --color-park-route: #2E6B2F;
+  --color-city: #E4E6EE;
+  --color-hood: #F3E3CC;
+  --color-road-paint: #F4F1EA;      /* Lane dashes, parking lines, island and signal outlines */
+
+  /* Feedback states (text/background pairs meet 4.5:1) */
+  --color-success: #1E6B34;
+  --color-success-bg: #E5F4E9;
+  --color-partial: #7A4A00;
+  --color-partial-bg: #FFF2D6;
+  --color-error: #B42318;
+  --color-error-bg: #FDECEA;
+
+  /* Typography */
+  --font-heading: "Gveret Levin", "Heebo", system-ui, sans-serif;
+  --font-body: "Heebo", system-ui, sans-serif;
+
+  /* Shape and spacing */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --space-section: clamp(3rem, 7vw, 5.5rem);
+  --shadow-card: 0 6px 20px rgba(122, 58, 10, 0.10);
+  --focus-ring: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-primary-dark);
+
+  /* Bootstrap overrides */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--color-text);
+  --bs-body-bg: var(--color-bg);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 238, 116, 33;
+  --bs-secondary: var(--color-secondary);
+  --bs-secondary-rgb: 249, 184, 0;
+  --bs-link-color: var(--color-primary-dark);
+  --bs-link-color-rgb: 168, 74, 11;
+  --bs-link-hover-color: var(--color-earth);
+  --bs-border-radius: var(--radius-sm);
+}
+
+/* ---------- Base ---------- */
+/* --header-height is kept in sync by script.js so anchors land below the sticky header */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height, 4.5rem) + 1rem); }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3, .footer-title {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--color-primary-dark);
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-bottom: 1rem; }
+h3 { font-size: 1.35rem; }
+
+/* A non-floated legend is drawn on the fieldset's border, so the question title
+   sat on top of the card's edge. Floating it (full width) keeps it inside the card;
+   the next element clears the float so it starts on its own line. */
+legend { float: inline-start; width: 100%; }
+legend + * { clear: both; }
+
+/* One focus style for every keyboard-focusable element,
+   including Bootstrap components that ship their own blue ring */
+:focus-visible,
+.main-navbar .nav-link:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.navbar-toggler:focus { box-shadow: none; }
+
+main:focus { outline: none; }
+
+/* ---------- Buttons (Bootstrap variables) ---------- */
+.btn { min-height: 44px; font-weight: 500; }
+
+.btn-primary {
+  --bs-btn-color: var(--color-bg);
+  --bs-btn-bg: var(--color-primary-dark);
+  --bs-btn-border-color: var(--color-primary-dark);
+  --bs-btn-hover-color: var(--color-bg);
+  --bs-btn-hover-bg: var(--color-primary-darker);
+  --bs-btn-hover-border-color: var(--color-primary-darker);
+  --bs-btn-active-bg: var(--color-primary-darker);
+  --bs-btn-active-border-color: var(--color-primary-darker);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primary-dark);
+  --bs-btn-border-color: var(--color-primary-dark);
+  --bs-btn-hover-bg: var(--color-primary-soft);
+  --bs-btn-hover-color: var(--color-primary-darker);
+  --bs-btn-hover-border-color: var(--color-primary-darker);
+  --bs-btn-active-bg: var(--color-primary-soft);
+  --bs-btn-active-color: var(--color-primary-darker);
+}
+
+.btn:focus-visible { box-shadow: var(--focus-ring); }
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--color-primary-dark);
+  color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus { top: 1rem; color: var(--color-bg); }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 2px 10px rgba(74, 42, 16, 0.08);
+}
+
+.main-navbar {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand { display: inline-flex; }
+.brand-logo { width: auto; height: 56px; display: block; }
+
+.main-navbar .nav-link {
+  position: relative;   /* anchors the current-section bar (::after) */
+  color: var(--color-text);
+  font-weight: 500;
+  padding-block: 0.6rem;
+}
+
+.main-navbar .nav-link:hover { color: var(--color-primary-dark); }
+
+/* Current section (script.js sets aria-current="location"): a bottom bar that grows in */
+.main-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0.1rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-primary-dark);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.main-navbar .nav-link[aria-current="location"] { color: var(--color-primary-dark); }
+.main-navbar .nav-link[aria-current="location"]::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .main-navbar .nav-link::after { transition: none; }
+}
+@media (min-width: 1200px) {
+  .main-navbar .navbar-nav { gap: 0.25rem; }
+  .main-navbar .nav-link { padding-inline: 0.85rem; }
+}
+
+.navbar-toggler { min-width: 44px; min-height: 44px; border-color: var(--color-primary-dark); }
+
+.hero {
+  background: var(--color-surface);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 4px solid var(--color-secondary);
+}
+
+.eyebrow,
+.section-kicker {
+  font-weight: 700;
+  color: var(--color-earth);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.lead { max-width: 60ch; }
+
+.learner-greeting {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-earth);
+  margin-bottom: 0.5rem;
+}
+
+/* LMS notice banner (outside the LMS / review mode) – text 6.7:1 on its background */
+.lms-notice {
+  background: var(--color-partial-bg);
+  color: var(--color-partial);
+  border-bottom: 4px solid var(--color-secondary);
+  padding-block: 0.75rem;
+  font-weight: 500;
+}
+
+.lms-notice-text { margin: 0; }
+.lms-notice-text::before { content: "⚠ "; }
+
+.duration-badge {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-primary-dark);
+  color: var(--color-bg);
+  font-weight: 500;
+}
+
+.steps-list {
+  list-style: none;
+  padding: 1.5rem;
+  margin: 0;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.steps-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-block: 0.5rem;
+}
+
+.step-num {
+  flex: 0 0 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--space-section); }
+.section-alt { background: var(--color-surface); }
+.section-intro { max-width: 70ch; margin-bottom: 2rem; }
+.narrow { max-width: 820px; }
+
+.info-card,
+.case-card,
+.go-checklist,
+.element-panel,
+.quiz-block,
+.feedback-panel,
+.result-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.info-card-need { margin-bottom: 0; color: var(--color-text-muted); }
+
+.stage-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.1rem 0.6rem;
+  margin-inline-end: 0.3rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-earth);
+  vertical-align: middle;
+}
+
+.tip {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-inline-start: 5px solid var(--color-earth);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+}
+
+/* Accordion (step 2) – plain Heebo sub-headings, brand-colored chevron */
+.env-accordion {
+  --bs-accordion-active-bg: var(--color-primary-soft);
+  --bs-accordion-active-color: var(--color-primary-dark);
+  --bs-accordion-btn-focus-box-shadow: var(--focus-ring);
+  --bs-accordion-border-color: var(--color-border-strong);
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23A84A0B' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+
+.env-accordion .accordion-header,
+.env-accordion .accordion-button { font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; min-height: 44px; }
+
+/* Step 2 illustrations: one short SVG animation per accordion item that starts only
+   when the learner presses its button (no autoplay), lasts under 5 s and can be replayed.
+   The static CSS is the final frame, so reduced motion shows the finished picture. */
+.env-body { display: grid; gap: 1rem; align-items: center; }
+@media (min-width: 768px) { .env-body { grid-template-columns: 1fr minmax(240px, 340px); } }
+.env-figure {
+  margin: 0;
+  padding: 0.5rem;
+  background: #E9E2D3;                        /* same frame as the map */
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+.env-art { display: block; width: 100%; height: auto; direction: ltr; border-radius: var(--radius-md); }   /* SVG coordinates, not page flow */
+.env-figure figcaption { margin: 0.6rem 0.25rem 0; font-size: 0.92rem; color: var(--color-text); }
+.env-replay { margin: 0.5rem 0.25rem 0.25rem; min-height: 44px; --bs-btn-bg: #FFFFFF; }
+
+/* No autoplay: every scene waits on its first frame until the learner presses the button.
+   (Specificity 0,2,0 / 0,3,0 beats the animation shorthands below, which reset play-state.) */
+.env-figure .env-art *,
+.env-figure .env-art *::before { animation-play-state: paused; }
+.env-figure.is-playing .env-art * { animation-play-state: running; }
+
+/* The scenes reuse the map's flat aerial pieces (.road, .roof, #mapTree, #mapCar, .zebra ...).
+   Labels use the map's white-halo text; verdict pills are white text on green / red (6.5:1). */
+.art-map-label { font: 700 12px var(--font-body); fill: var(--color-text); paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+.art-small-label { font-size: 11px; }
+.art-verdict { animation: art-verdict 5s both; }
+.art-verdict text { font: 700 11px var(--font-body); fill: #FFFFFF; }
+.art-verdict-ok rect { fill: var(--color-success); }
+.art-verdict-bad rect { fill: var(--color-error); }
+
+/* 1. Crossing: walk to the lowered curb, stop, a car passes, light turns green, cross */
+.art-signal-red { fill: #E03B2E; opacity: 0.25; animation: art-red 5s both; }
+.art-signal-green { fill: #2FBF5B; animation: art-green 5s both; }
+.art-car-pass { transform: translate(145px, 220px); animation: art-car-pass 5s linear both; }
+.art-car-stop { transform: translate(175px, 128px); animation: art-car-stop 5s ease-out both; }
+.art-wait-ring circle { fill: none; stroke: var(--color-primary-dark); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.art-wait-ring,
+.art-wait-label { opacity: 0; animation: art-wait 5s both; }
+.art-team-cross { transform: translate(275px, 90px); animation: art-team-cross 5s ease-in-out both; }
+
+/* 2. Pedestrians: a calm sidewalk with wide gaps vs. a crowded one where the team must stop */
+.env-art .walker-a { color: #8C6E4C; }
+.env-art .walker-b { color: #6B4A8E; }
+.env-art .walker-c { color: #C2410C; }
+.env-art .walker-d { color: #4E8A3C; }
+.env-art .walker-e { color: #D9BE98; }
+.art-team-calm { transform: translate(236px, 34px); animation: art-team-calm 5s ease-in-out both; }
+.art-walkers-calm { animation: art-walk-calm 5s linear both; }
+.art-walkers-top { animation: art-walk-crowd-left 5s linear both; }
+.art-walkers-bottom { animation: art-walk-crowd-right 5s linear both; }
+.art-walkers-ahead { animation: art-walk-ahead 5s ease-out both; }
+.art-team-crowd { transform: translate(104px, 126px); animation: art-team-crowd 5s ease-in-out both; }
+
+/* 3. Distractions: a smooth detour vs. a scattered path; focus meters */
+.art-route-casing { fill: none; stroke: #FFFFFF; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.art-route { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.art-route-good { stroke: var(--color-success); }
+.art-route-bad { stroke: var(--color-error); stroke-dasharray: 2 6; }
+.art-team-around { transform: translate(246px, 44px) rotate(-90deg); animation: art-team-around 5s ease-in-out both; }
+.art-team-zigzag { transform: translate(80px, 44px) rotate(-41deg); animation: art-team-zigzag 5s ease-in-out both; }
+.art-other-dog { color: #8C5A2B; }
+.art-ball { fill: #D9E021; stroke: #6B6A10; stroke-width: 1.5; }
+.art-pull { fill: none; stroke: #E8590C; stroke-width: 2.5; stroke-dasharray: 5 4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: art-pull 0.9s ease-out both; }
+.art-pull-1 { animation-delay: 1.2s; }
+.art-pull-2 { animation-delay: 2.1s; }
+.art-pull-3 { animation-delay: 2.9s; }
+.art-pull-4 { animation-delay: 3.7s; }
+.art-sidewalk { stroke: #B9AD94; stroke-width: 1; }
+.art-curbstone { fill: #C9BEA6; stroke: #A8997C; stroke-width: 0.8; }
+.art-tag rect { fill: #FFFFFF; stroke: var(--color-border-strong); stroke-width: 1; }
+.art-tag text { font: 700 11px var(--font-body); fill: var(--color-text); }
+.art-meter { fill: #FFFFFF; stroke: var(--color-text-muted); stroke-width: 1.2; }
+.art-meter-good { fill: var(--color-success); }
+.art-meter-low { fill: var(--color-error); transform-box: fill-box; transform-origin: left center; transform: scaleX(0.3); animation: art-meter 5s ease-in both; }
+
+/* 4. Heat: hot asphalt vs. shade and a water fountain */
+.art-parking { fill: none; stroke: var(--color-road-paint); stroke-width: 2; }
+.art-heat { fill: none; stroke: #F2994A; stroke-width: 2.5; stroke-linecap: round; opacity: 0.9; animation: art-heat 1.6s ease-in-out 3 alternate both; }
+.art-tree-shadows ellipse { fill: rgba(43, 33, 24, 0.18); }
+.art-ripple { fill: none; stroke: #3D8FD1; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: art-ripple 1.2s ease-out 3.6s both; }
+.art-team-shade { transform: translate(258px, 112px); animation: art-team-shade 5s ease-in-out both; }
+
+@keyframes art-verdict { 0%, 80% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes art-red { 0%, 60% { opacity: 1; } 63%, 100% { opacity: 0.25; } }
+@keyframes art-green { 0%, 60% { opacity: 0.25; } 63%, 100% { opacity: 1; } }
+@keyframes art-car-pass { 0%, 22% { transform: translate(145px, -30px); } 55%, 100% { transform: translate(145px, 220px); } }
+@keyframes art-car-stop { 0%, 50% { transform: translate(175px, 215px); } 66%, 100% { transform: translate(175px, 128px); } }
+@keyframes art-wait { 0%, 26% { opacity: 0; } 32%, 58% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes art-team-cross {
+  0% { transform: translate(36px, 90px); }
+  26%, 62% { transform: translate(108px, 90px); }
+  92%, 100% { transform: translate(275px, 90px); }
+}
+@keyframes art-team-calm { from { transform: translate(36px, 34px); } to { transform: translate(236px, 34px); } }
+@keyframes art-walk-calm { from { transform: translateX(150px); } to { transform: none; } }
+@keyframes art-walk-crowd-left { from { transform: translateX(22px); } to { transform: none; } }
+@keyframes art-walk-crowd-right { from { transform: translateX(-22px); } to { transform: none; } }
+@keyframes art-walk-ahead { from { transform: translateX(40px); } to { transform: none; } }
+@keyframes art-team-crowd {
+  0% { transform: translate(30px, 126px); }
+  30%, 55% { transform: translate(72px, 126px); }
+  75% { transform: translate(96px, 126px); }
+  85%, 100% { transform: translate(104px, 126px); }
+}
+@keyframes art-team-around {
+  0% { transform: translate(246px, 168px) rotate(-90deg); }
+  25% { transform: translate(246px, 128px) rotate(-90deg); }
+  38% { transform: translate(210px, 102px) rotate(-146deg); }
+  55% { transform: translate(210px, 76px) rotate(-90deg); }
+  70% { transform: translate(246px, 54px) rotate(-31deg); }
+  88%, 100% { transform: translate(246px, 44px) rotate(-90deg); }
+}
+@keyframes art-team-zigzag {
+  0% { transform: translate(76px, 168px) rotate(-90deg); }
+  12% { transform: translate(76px, 152px) rotate(-90deg); }
+  28% { transform: translate(104px, 132px) rotate(-36deg); }
+  46% { transform: translate(46px, 120px) rotate(-168deg); }
+  62% { transform: translate(98px, 92px) rotate(-28deg); }
+  78% { transform: translate(58px, 64px) rotate(-145deg); }
+  92%, 100% { transform: translate(80px, 44px) rotate(-41deg); }
+}
+@keyframes art-pull { 0% { opacity: 0; transform: scale(0.8); } 35% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes art-meter { 0%, 20% { transform: scaleX(1); fill: var(--color-success); } 90%, 100% { transform: scaleX(0.3); fill: var(--color-error); } }
+@keyframes art-heat { from { opacity: 0.3; transform: translateY(3px); } to { opacity: 0.9; transform: none; } }
+@keyframes art-ripple { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes art-team-shade { 0% { transform: translate(28px, 112px); } 72%, 100% { transform: translate(258px, 112px); } }
+
+/* Static list of departure conditions (step 3) */
+.conditions-list { list-style: none; padding: 0; }
+
+.conditions-list li {
+  position: relative;
+  padding-inline-start: 1.8rem;
+  margin-bottom: 0.7rem;
+}
+
+.conditions-list li::before {
+  content: "✓";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--color-earth);
+  font-weight: 700;
+}
+
+/* Interactive go / no-go checklist (step 3) */
+.go-checklist { margin: 0; border-top: 6px solid var(--color-primary); }
+.go-checklist legend { font-size: 1.1rem; font-weight: 700; color: var(--color-primary-dark); margin-bottom: 0.25rem; }
+.go-checklist .form-check {
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.35rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+}
+.go-checklist .form-check-label { cursor: pointer; }
+.go-checklist .form-check:has(.form-check-input:checked) { background: var(--color-primary-soft); }
+.go-status { margin: 0.75rem 0 0; font-weight: 500; color: var(--color-text-muted); }
+.go-status.state-correct { font-weight: 700; }
+
+/* ---------- Case and route cards ---------- */
+.case-card { border-inline-start: 6px solid var(--color-earth); }
+
+.route-data { margin: 0; }
+
+/* Four facts of today's case. space-between shares the free space equally between all
+   gaps, so text–divider–text distances are the same everywhere; stacked on small screens. */
+.case-facts { display: flex; flex-direction: column; gap: 0.75rem; }
+.case-fact { margin: 0; flex: 0 1 auto; }
+.case-fact-sep { flex: 0 0 auto; width: 3rem; height: 3px; border-radius: 2px; background: var(--color-primary); }
+@media (min-width: 992px) {
+  .case-facts { flex-direction: row; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+  .case-fact-sep { width: 3px; height: 3.5rem; }
+}
+
+.case-fact dt,
+.route-data dt { font-weight: 700; color: var(--color-earth); font-size: 0.9rem; }
+.case-fact dd,
+.route-data dd { margin: 0; }
+
+.route-card {
+  --route-color: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+  border-top: 6px solid var(--route-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.route-a { --route-color: var(--color-park-route); }
+.route-b { --route-color: var(--color-slate); }
+.route-c { --route-color: var(--color-primary-dark); }
+
+.route-letter {
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--route-color);
+  color: var(--color-bg);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.route-data div { padding-block: 0.35rem; border-bottom: 1px dashed var(--color-border); }
+.route-data div:last-child { border-bottom: 0; }
+
+/* ---------- Mini-game map (aerial view, SVG in index.html) ---------- */
+.map-frame {
+  background: #E9E2D3;
+  border-radius: var(--radius-lg);
+  padding: 0.5rem;
+  border: 2px solid var(--color-border-strong);
+}
+
+.world-map { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+
+/* Map and element panel: same top and bottom edge (xl, side by side) */
+.game-row .map-frame,
+.game-row .element-panel { flex: 1 1 auto; }
+.game-row .map-frame { display: flex; flex-direction: column; justify-content: center; }
+.element-panel { display: flex; flex-direction: column; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+/* Ground, park and buildings */
+.map-ground { fill: #E9E2D3; }
+.map-park { fill: #A8CF8C; }
+.map-park-path { fill: none; stroke: #EFE5CF; stroke-width: 9; stroke-linecap: round; }
+.map-lawn { fill: #C6E5A8; }
+.map-dogpark { fill: #D3E9B8; stroke: #7A3A0A; stroke-width: 2; stroke-dasharray: 4 3; }
+.map-water { fill: #3D8FD1; stroke: #FFFFFF; stroke-width: 2; }
+.tree-crown { fill: #4E8A3C; }
+.tree-light { fill: #74AE5C; }
+.roof { stroke: #8C6E4C; stroke-width: 1.2; }
+.roof-a { fill: #D9BE98; }
+.roof-b { fill: #C9AE8A; }
+.roof-c { fill: #E7D4B5; }
+.roof-detail rect { fill: rgba(74, 42, 16, 0.22); }
+.map-walkway { fill: #E4D3B4; }
+
+/* Construction site and market */
+.map-site { fill: #D7B184; stroke: #8C6E4C; stroke-width: 2; stroke-dasharray: 6 4; }
+.map-site-frame { fill: none; stroke: #6B4A2A; stroke-width: 3; }
+.map-site-pile { fill: #B98D5E; }
+.map-cone { fill: #EE7421; stroke: #7A3A0A; stroke-width: 1; }
+.map-plaza { fill: #EFE3CB; }
+.stall { stroke: #FFFFFF; stroke-width: 2; }
+.stall-a { fill: #E8590C; }
+.stall-b { fill: #F2B705; }
+.stall-c { fill: #2F7DBF; }
+.map-crowd circle { fill: #5A4C40; }
+
+/* Roads, crossings, traffic */
+.road { fill: #4B5058; }
+.road-main { fill: #3E434A; }
+.lane-center { fill: none; stroke: #F2C230; stroke-width: 1.6; }
+.lane-dash { fill: none; stroke: var(--color-road-paint); stroke-width: 1.6; stroke-dasharray: 10 10; }
+.map-island { fill: #8DBF73; stroke: var(--color-road-paint); stroke-width: 2; }
+.zebra rect { fill: #FFFFFF; }
+.map-ramp { fill: #F2C230; }
+.traffic-light rect,
+.art-signal rect { fill: #2B2118; stroke: var(--color-road-paint); stroke-width: 1; }
+.map-cars .car-1,
+.env-art .car-1 { color: #C2410C; }
+.map-cars .car-2,
+.env-art .car-2 { color: #2F6FB0; }
+.map-cars .car-3,
+.env-art .car-3 { color: var(--color-road-paint); }
+.map-cars .car-4,
+.env-art .car-4 { color: #6B4A8E; }
+
+/* Training center = start of the learner's route */
+.start-point { cursor: pointer; }
+.start-point rect { fill: var(--color-primary-dark); stroke: #FFFFFF; stroke-width: 3; transition: stroke 0.2s; }
+.start-point:hover rect,
+.start-point.is-focused rect { stroke: var(--color-secondary); stroke-width: 5; }
+.start-point.is-selected rect { stroke: var(--color-secondary); stroke-width: 6; stroke-dasharray: none; }
+.start-point text { font: 700 14px var(--font-body); fill: #FFFFFF; text-anchor: middle; }
+
+/* The learner's own route: white casing keeps it visible on roads and roofs.
+   After a check the line style changes too, so the result is not shown by colour alone. */
+.user-route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.user-route-casing { stroke: #FFFFFF; stroke-width: 11; }
+.user-route-line { stroke: var(--color-primary-dark); stroke-width: 6; stroke-dasharray: 12 8; }
+.user-route.is-correct .user-route-line { stroke: var(--color-success); stroke-width: 7; stroke-dasharray: none; }
+.user-route.is-partial .user-route-line { stroke: var(--color-partial); stroke-dasharray: 14 6 3 6; }
+.user-route.is-wrong .user-route-line { stroke: var(--color-error); stroke-width: 7; stroke-dasharray: 2 9; }
+
+/* Numbered markers */
+.map-marker { cursor: pointer; }
+.map-marker .marker-hit { fill: transparent; stroke: none; pointer-events: all; }   /* larger touch area */
+.map-marker .marker-dot { fill: #FFFFFF; stroke: var(--color-primary-dark); stroke-width: 4; transition: fill 0.2s; }
+.map-marker .marker-num { font: 700 17px var(--font-body); fill: var(--color-primary-dark); text-anchor: middle; dominant-baseline: central; transition: fill 0.2s; }
+.map-marker .marker-label { font: 700 13px var(--font-body); fill: var(--color-text); text-anchor: middle; paint-order: stroke; stroke: #FFFFFF; stroke-width: 5px; stroke-linejoin: round; }
+
+.map-marker:hover .marker-dot,
+.map-marker.is-focused .marker-dot { stroke: var(--color-earth); stroke-width: 6; }
+.map-marker.is-selected .marker-dot { fill: var(--color-primary-dark); stroke: #FFFFFF; }
+.map-marker.is-selected .marker-num { fill: #FFFFFF; }
+
+.route-summary {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  background: #FFFFFF;
+  border-inline-start: 4px solid var(--color-primary-dark);
+  border-radius: var(--radius-sm);
+}
+
+/* Element toggle list */
+.element-panel legend { font-family: var(--font-heading); color: var(--color-primary-dark); font-size: 1.35rem; }
+.small-note { font-size: 0.92rem; color: var(--color-text-muted); }
+
+.element-list { list-style: none; padding: 0; margin: 0 0 0.6rem; display: grid; gap: 0.4rem; }
+@media (min-width: 576px) { .element-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.element-list li { display: flex; }
+.element-list .element-toggle { gap: 0.45rem; padding-inline: 0.5rem; line-height: 1.35; }
+.return-toggle { margin-bottom: 0.5rem; }
+
+.element-toggle {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.7rem;
+  text-align: start;
+  background: var(--color-bg);
+  border: 2px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+
+.element-toggle:hover,
+.element-toggle[aria-pressed="true"] { border-color: var(--color-primary-dark); }
+
+.element-toggle .toggle-num {
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.element-toggle .toggle-state { margin-inline-start: auto; font-weight: 700; color: var(--color-primary-dark); }
+
+.element-toggle[aria-pressed="true"] { background: var(--color-primary-soft); }
+.element-toggle[aria-pressed="true"] .toggle-num { background: var(--color-primary-dark); color: var(--color-bg); }
+
+.selected-count { font-weight: 500; }
+
+/* ---------- Feedback (shared by game, checklist and quiz) ---------- */
+.feedback-panel { margin-top: 2rem; }
+.feedback-panel h3 { margin-bottom: 0.75rem; }
+
+.state-correct,
+.state-partial,
+.state-wrong {
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  border-inline-start: 5px solid currentColor;
+}
+
+.state-correct { color: var(--color-success); background: var(--color-success-bg); }
+.state-partial { color: var(--color-partial); background: var(--color-partial-bg); }
+.state-wrong   { color: var(--color-error);   background: var(--color-error-bg); }
+
+.state-correct p,
+.state-partial p,
+.state-wrong p,
+.state-correct li,
+.state-partial li,
+.state-wrong li { color: var(--color-text); }
+
+.state-label { font-weight: 700; display: block; }
+
+/* Map check: explanations grouped by "supports / consider / missed" */
+.game-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.game-group {
+  --group-color: var(--color-success);
+  --group-bg: var(--color-success-bg);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--group-color);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem 0.5rem;
+}
+.game-group-consider { --group-color: var(--color-error); --group-bg: var(--color-error-bg); }
+.game-group-missed   { --group-color: var(--color-partial); --group-bg: var(--color-partial-bg); }
+.game-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--group-color);
+}
+.game-group-count { font-weight: 500; }
+.game-group-hint { margin: 0.15rem 0 0.6rem; font-size: 0.9rem; color: var(--color-text-muted); }
+.game-group-list { list-style: none; margin: 0; padding: 0; }
+.game-group-list li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.game-group-list strong {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: var(--group-bg);
+  color: var(--group-color);
+}
+.game-group-list span { display: block; color: var(--color-text); }
+
+/* ---------- Form controls (quiz + checklist) ---------- */
+.quiz-block { margin-bottom: 1.5rem; }
+.q-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.75rem; }
+
+.form-check { min-height: 44px; display: flex; align-items: center; gap: 0.6rem; padding-inline-start: 0; }
+.form-check .form-check-input { float: none; margin: 0; width: 1.3rem; height: 1.3rem; flex-shrink: 0; border-color: var(--color-text-muted); }
+.form-check-input:checked { background-color: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+
+/* Mouse focus: no Bootstrap blue glow; keyboard focus: shared ring */
+.form-check-input:focus { border-color: var(--color-primary-dark); box-shadow: none; }
+.form-check-input:focus-visible,
+.form-control:focus,
+.form-select:focus { border-color: var(--color-primary-dark); box-shadow: var(--focus-ring); }
+
+.form-control,
+.form-select { min-height: 44px; border-color: var(--color-text-muted); }
+
+.minutes-input { max-width: 10rem; }
+
+.field-error { color: var(--color-error); font-weight: 500; margin: 0.4rem 0 0; }
+.field-error:empty { display: none; }
+.field-error::before { content: "⚠ "; }
+
+/* Same specificity as :focus above and declared later, so the red border wins */
+.form-control.has-error,
+.form-select.has-error { border: 2px solid var(--color-error); }
+.form-control.has-error:not(:focus),
+.form-select.has-error:not(:focus) { box-shadow: 0 0 0 2px var(--color-error-bg); }
+
+.q-feedback:empty { display: none; }
+.q-feedback { margin-top: 0.75rem; }
+.q-feedback ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; }
+
+.error-summary {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: var(--radius-md);
+}
+
+.error-summary h3 { color: var(--color-error); font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; }
+.error-summary ul { margin: 0; }
+.error-summary a,
+.lms-save-note.is-error { color: var(--color-error); font-weight: 500; }
+
+.result-card { margin-top: 2rem; border-top: 6px solid var(--color-primary); }
+
+/* Result as dog paws (script.js buildPawScoreHtml): full / half / empty.
+   Empty paws keep a 5.75:1 outline, so every paw is visible; the fill shows the score. */
+.paw-score { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0.25rem; }
+.paw { position: relative; display: inline-block; width: 3.4rem; height: 3.4rem; animation: paw-in 0.45s ease-out both; }
+.paw:nth-child(2) { animation-delay: 0.15s; }
+.paw:nth-child(3) { animation-delay: 0.3s; }
+.paw:nth-child(4) { animation-delay: 0.45s; }
+.paw-icon { display: block; width: 100%; height: 100%; fill: var(--color-primary-soft); stroke: var(--color-primary-dark); stroke-width: 3; }
+.paw-fill { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); }
+.paw-fill .paw-icon { fill: var(--color-primary-dark); }
+.paw-correct .paw-fill { clip-path: none; }
+.paw-partial .paw-fill { clip-path: inset(0 0 0 50%); }   /* right half = reading start in RTL */
+
+@keyframes paw-in { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.result-verdict { font-family: var(--font-heading); font-size: 1.6rem; margin: 0.25rem 0; }
+.result-verdict.is-pass { color: var(--color-success); }
+.result-verdict.is-fail { color: var(--color-error); }
+.paw-legend { margin-bottom: 0.5rem; }
+.route-summary-title,
+.route-summary-stops { display: block; }
+
+.paw-legend-sep { margin-inline: 0.6rem; color: var(--color-text-muted); }
+
+/* LMS save status line (result card / game feedback) */
+.lms-save-note { font-size: 0.92rem; color: var(--color-text-muted); margin: 0.75rem 0 0; }
+.lms-save-note.is-error::before { content: "⚠ "; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--color-footer);
+  color: var(--color-bg);
+  border-top: 6px solid var(--color-secondary);
+  padding-block: 3rem 1.5rem;
+}
+
+.site-footer a { color: var(--color-bg); }
+.site-footer a:hover { color: var(--color-surface); }
+.brand-footer .brand-logo { height: 64px; background: var(--color-bg); border-radius: var(--radius-md); padding: 0.25rem 0.5rem; box-sizing: content-box; }
+.footer-title { color: var(--color-bg); font-size: 1.3rem; }
+.footer-links,
+.footer-credits { list-style: none; padding: 0; margin: 0; }
+.footer-links a { display: inline-block; padding-block: 0.3rem; }
+.footer-credits li { margin-bottom: 0.3rem; font-size: 0.95rem; }
+
+.copyright {
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-footer-divider);
+  font-size: 0.9rem;
+}
+
+/* ---------- Client feedback (stage 3): practice tools ---------- */
+
+/* Permanent "practice mode" reminder above the quiz (outside the LMS) */
+.practice-note {
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  border-inline-start: 5px solid var(--color-secondary);
+  background: var(--color-partial-bg);
+  color: var(--color-partial);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+}
+
+.practice-status { margin: 0.35rem 0 0; }
+
+/* Sunlight toggle in the navbar: warm yellow pill with a sun icon;
+   when on, it turns dark with a yellow sun and a check mark (state is not colour-only). */
+.contrast-toggle {
+  --bs-btn-color: var(--color-text);
+  --bs-btn-bg: #FFF1C7;
+  --bs-btn-border-color: var(--color-primary-dark);
+  --bs-btn-border-width: 2px;
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-secondary);
+  --bs-btn-hover-border-color: var(--color-primary-darker);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-secondary);
+  --bs-btn-active-border-color: var(--color-primary-darker);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.contrast-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  fill: var(--color-secondary);
+  stroke: var(--color-primary-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.contrast-on-mark { display: none; }
+.contrast-toggle[aria-pressed="true"] {
+  --bs-btn-color: #FFFFFF;
+  --bs-btn-bg: var(--color-text);
+  --bs-btn-border-color: var(--color-text);
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: var(--color-text-muted);
+  --bs-btn-hover-border-color: var(--color-text);
+  --bs-btn-active-color: #FFFFFF;
+  --bs-btn-active-bg: var(--color-text-muted);
+}
+.contrast-toggle[aria-pressed="true"] .contrast-icon { fill: #FFD43B; stroke: #FFD43B; }
+.contrast-toggle[aria-pressed="true"] .contrast-on-mark { display: inline; color: #FFD43B; }
+
+/* Quiz answers: the whole row is the touch target, the chosen one is framed */
+.quiz-block .form-check {
+  padding: 0.3rem 0.6rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+}
+.quiz-block .form-check-label { flex: 1; cursor: pointer; padding-block: 0.3rem; }
+.quiz-block .form-check:has(.form-check-input:checked) {
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-soft);
+}
+
+/* Route comparison panel */
+.route-compare.offcanvas-bottom { height: auto; max-height: 80vh; }
+.route-compare .offcanvas-title { font-size: 1.35rem; }
+.compare-table { margin-bottom: 0; }
+.compare-case-facts { list-style: none; padding: 0; margin: 0 0 1rem; }
+.compare-case-facts li { margin-bottom: 0.25rem; }
+.compare-table caption { caption-side: top; color: var(--color-text-muted); }
+.compare-table th[scope="row"] { background: var(--color-surface); white-space: nowrap; }
+
+/* Printable summary: hidden on screen, the only thing printed */
+.print-summary { display: none; }
+
+/* ---------- High-contrast "sunlight" view (toggled on <html>) ----------
+   A vivid version of the brand palette, not monochrome: deep brown text, dark orange
+   headings and buttons, yellow highlights, green / red feedback. Every text pair
+   reaches 7:1 (WCAG AAA) and borders are thick; headings use the plain body font. */
+.high-contrast {
+  --color-bg: #FFFFFF;
+  --color-surface: #FFF4D6;
+  --color-primary: #E8590C;           /* vivid orange stripes (3.58:1, decorative) */
+  --color-primary-dark: #8A3300;      /* 8.22:1 on white */
+  --color-primary-darker: #6B2700;
+  --color-secondary: #F5B700;
+  --color-earth: #5C2A00;
+  --color-footer: #2A1505;
+  --color-footer-divider: rgba(255, 255, 255, 0.6);
+  --color-text: #1A1008;
+  --color-text-muted: #3D2E22;
+  --color-border: #3D2E22;
+  --color-border-strong: #3D2E22;
+  --color-primary-soft: #FFF0BF;
+  --color-slate: #1F3A68;
+  --color-park-route: #145A1F;
+  --color-success: #0B5D1E;
+  --color-success-bg: #E3F6E6;
+  --color-partial: #5C3A00;
+  --color-partial-bg: #FFF0C2;
+  --color-error: #9B1C10;
+  --color-error-bg: #FFE9E6;
+  --font-heading: var(--font-body);
+  --shadow-card: none;
+  --focus-ring: 0 0 0 3px #FFD43B, 0 0 0 7px #1A1008;
+  --bs-link-color-rgb: 138, 51, 0;
+}
+.high-contrast body { font-size: 1.125rem; line-height: 1.8; }
+.high-contrast h1, .high-contrast h2, .high-contrast h3, .high-contrast .footer-title { font-weight: 800; }
+.high-contrast a { text-decoration: underline; }
+.high-contrast .info-card,
+.high-contrast .case-card,
+.high-contrast .go-checklist,
+.high-contrast .element-panel,
+.high-contrast .quiz-block,
+.high-contrast .feedback-panel,
+.high-contrast .result-card,
+.high-contrast .steps-list,
+.high-contrast .env-figure,
+.high-contrast .map-frame { border: 2px solid var(--color-border); }
+.high-contrast .game-group { border: 2px solid var(--color-border); border-top: 8px solid var(--group-color); }
+.high-contrast .go-checklist,
+.high-contrast .result-card { border-top: 8px solid var(--color-primary); }
+.high-contrast .case-card { border-inline-start: 8px solid var(--color-earth); }
+.high-contrast .hero { border-bottom-width: 8px; }
+.high-contrast .route-card { border: 3px solid var(--color-border); border-top: 10px solid var(--route-color); }
+.high-contrast .form-check-input { border: 2px solid var(--color-text); }
+.high-contrast .element-toggle { border-width: 3px; }
+.high-contrast .env-accordion {
+  --bs-accordion-border-width: 2px;
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238A3300' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+.high-contrast .roof { stroke: var(--color-text-muted); stroke-width: 2; }
+.high-contrast .map-marker .marker-dot { stroke-width: 5; }
+.high-contrast .user-route-line { stroke-width: 8; }
+.high-contrast .lms-notice { border-bottom-width: 6px; }
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 1199.98px) {
+  /* The open menu scrolls inside the sticky header on short screens */
+  .main-navbar .navbar-collapse { padding-bottom: 0.75rem; max-height: calc(100vh - 5rem); overflow-y: auto; }
+}
+
+@media (max-width: 575.98px) {
+  body { font-size: 1rem; }
+  .info-card, .case-card, .go-checklist, .quiz-block, .element-panel, .feedback-panel, .result-card { padding: 1.1rem; }
+  .main-navbar .brand-logo { height: 46px; }
+  .contrast-toggle { font-size: 0.9rem; padding-inline: 0.6rem; }
+
+  /* Client feedback: the map keeps a fixed width and scrolls sideways, so every marker
+     stays ≥ 44px and neighbouring touch areas never overlap (2D content, WCAG 1.4.10) */
+  .map-frame { padding: 0.35rem; overflow-x: auto; overscroll-behavior-x: contain; }
+  .world-map { min-width: 700px; }
+
+  /* Bigger, separated touch targets for answers, checklist and game buttons */
+  .quiz-block .form-check,
+  .go-checklist .form-check { min-height: 52px; margin-bottom: 0.5rem; }
+  .form-check .form-check-input { width: 1.5rem; height: 1.5rem; }
+  .element-list { gap: 0.6rem; }
+  .element-toggle { min-height: 52px; }
+  .route-card .route-data div { padding-block: 0.5rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .env-replay { display: none; }   /* no animation: the finished picture is shown instead */
+}
+
+/* ---------- Print: only the coordinator summary (save as PDF) ---------- */
+@page { margin: 1.5cm; }
+
+@media print {
+  body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+  body > *:not(#printSummary) { display: none !important; }
+  .print-summary { display: block; }
+
+  .summary-header { display: flex; align-items: center; gap: 1rem; padding-bottom: 0.5rem; margin-bottom: 1rem; border-bottom: 2px solid #000000; }
+  .summary-header img { height: 56px; width: auto; }
+  .summary-header h1,
+  .print-summary h2 { font-family: var(--font-body); font-weight: 700; color: #000000; margin: 0; }
+  .summary-header h1 { font-size: 17pt; }
+  .print-summary h2 { font-size: 13pt; margin-top: 1rem; }
+
+  .summary-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.5rem; margin: 0 0 1rem; }
+  .summary-facts dt { font-weight: 700; }
+  .summary-facts dd { margin: 0; }
+
+  .summary-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 10pt; }
+  .summary-table caption { caption-side: top; text-align: start; font-weight: 700; color: #000000; padding-bottom: 4pt; }
+  .summary-table th,
+  .summary-table td { border: 1px solid #000000; padding: 4pt 6pt; text-align: start; vertical-align: top; }
+  .summary-table tr { break-inside: avoid; }
+  .summary-footer { font-size: 9pt; margin-top: 1.5rem; }
+}

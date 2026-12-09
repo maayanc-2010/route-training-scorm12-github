@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>בוחרים מסלול לאימון יומי | המרכז הישראלי לכלבי נחייה</title>
+
+  <!-- Page metadata -->
+  <meta name="description" content="יחידת למידה קצרה (כעשר דקות) למאמני כלבי נחייה ושירות: הגדרת מטרת האימון לפי השלב בתוכנית, קריאת מאפייני הסביבה במסלול והתאמה לזמן ולתנאי היציאה.">
+  <meta name="keywords" content="כלבי נחייה, אימון כלבים, בחירת מסלול, מאמני כלבים, יחידת למידה, המרכז הישראלי לכלבי נחייה">
+  <meta name="author" content="קבוצה 8- קורס תכנות 3, HIT">
+  <meta name="theme-color" content="#EE7421">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="המרכז הישראלי לכלבי נחייה">
+  <meta property="og:title" content="בוחרים מסלול לאימון יומי">
+  <meta property="og:description" content="יחידת למידה ומשחקון מפה למאמני כלבי נחייה: איך בוחרים מסלול שמתאים למטרת האימון, לזמן ולתנאי היציאה.">
+  <meta property="og:image" content="assets/logo.jpeg">
+  <meta property="og:image:alt" content="לוגו המרכז הישראלי לכלבי נחייה">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+
+  <!-- Fonts: Heebo (body, and fallback for headings); Gveret Levin is self-hosted (style.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 (RTL build) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+  <!-- ================= HEADER: logo + main nav (sticky) ================= -->
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar navbar-expand-xl main-navbar" aria-label="ניווט ראשי">
+      <div class="container">
+        <a class="navbar-brand brand" href="#main">
+          <img class="brand-logo" src="assets/logo.jpeg" alt="המרכז הישראלי לכלבי נחייה" width="138" height="56">
+        </a>
+        <!-- Sunlight / high-contrast view (practice-tools.js); outside the collapse so it is always reachable -->
+        <button type="button" class="btn contrast-toggle ms-auto me-2 order-xl-last ms-xl-3 me-xl-0" id="contrastToggle" aria-pressed="false">
+          <svg class="contrast-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/>
+          </svg>
+          <span>תצוגה לאור שמש</span>
+          <span class="contrast-on-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="פתיחת תפריט הניווט">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="#goal">מטרת האימון</a></li>
+            <li class="nav-item"><a class="nav-link" href="#environment">קריאת הסביבה</a></li>
+            <li class="nav-item"><a class="nav-link" href="#conditions">זמן ותנאים</a></li>
+            <li class="nav-item"><a class="nav-link" href="#case">המקרה והמסלולים</a></li>
+            <li class="nav-item"><a class="nav-link" href="#game">משחקון</a></li>
+            <li class="nav-item"><a class="nav-link" href="#quiz">טופס מסכם</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= Page intro ================= -->
+    <div class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <p class="eyebrow">יחידת למידה למאמני כלבי נחייה ושירות</p>
+            <h1>בוחרים מסלול לאימון יומי</h1>
+            <!-- Filled by scorm.js with the LMS learner name -->
+            <p id="learnerGreeting" class="learner-greeting" hidden></p>
+            <p class="lead">ביחידה הזו תתרגלו את שיקולי הבחירה של מאמן/ת לפני כל יציאה: <strong>מה הכלב צריך לתרגל היום</strong>, <strong>מה הסביבה במסלול מציעה או מקשה</strong>, ו<strong>האם המסלול מתאים לזמן ולתנאים</strong>. בסוף תבחרו מסלול ותנמקו את הבחירה שלכם.</p>
+            <p class="duration-badge"><span aria-hidden="true">⏱</span> כ-10 דקות</p>
+          </div>
+          <div class="col-lg-5">
+            <ol class="steps-list" aria-label="שלבי היחידה">
+              <li><span class="step-num" aria-hidden="true">1</span>מגדירים את מטרת האימון</li>
+              <li><span class="step-num" aria-hidden="true">2</span>קוראים את סביבת המסלול</li>
+              <li><span class="step-num" aria-hidden="true">3</span>מתאימים לזמן ולתנאים</li>
+              <li><span class="step-num" aria-hidden="true">4</span>בוחרים מסלול ובודקים את עצמכם</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LMS notice (scorm.js): shown outside the LMS or in review/preview mode -->
+    <div id="lmsNotice" class="lms-notice" role="status" hidden>
+      <div class="container">
+        <p class="lms-notice-text"></p>
+        <!-- Filled by practice-tools.js after answers were restored from this browser -->
+        <p id="practiceStatus" class="practice-status" hidden></p>
+      </div>
+    </div>
+
+    <!-- ================= 1. Training goal by program stage ================= -->
+    <section id="goal" class="section" aria-labelledby="goal-title">
+      <div class="container">
+        <p class="section-kicker">שלב 1</p>
+        <h2 id="goal-title">מגדירים את מטרת האימון לפי השלב בתוכנית</h2>
+        <p class="section-intro">לפני שמסתכלים על המפה, שואלים: מה הכלב צריך לתרגל <strong>היום</strong>? המטרה נגזרת מהשלב שבו הכלב נמצא בתוכנית, והיא שתקבע אילו מאפייני מסלול חשובים לכם.</p>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="info-card h-100">
+              <h3><span class="stage-tag">שלב א'</span> יסודות</h3>
+              <p>הליכה ברתמה, קצב קבוע, עצירה בפקודה.</p>
+              <p class="info-card-need"><strong>מסלול מתאים:</strong> שקט, ישר ומוכר, עם מעט הסחות.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="info-card h-100">
+              <h3><span class="stage-tag">שלב ב'</span> עבודה עירונית</h3>
+              <p>עצירה בשפת מדרכה, חציית כביש במעבר מרומזר, עקיפת מכשולים.</p>
+              <p class="info-card-need"><strong>מסלול מתאים:</strong> מעברי חצייה ותנועה מתונה, בלי עומס יתר.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="info-card h-100">
+              <h3><span class="stage-tag">שלב ג'</span> התאמה למקבל</h3>
+              <p>תרגול בתוואים שהמקבל עתיד ללכת בהם, ועבודה בסביבה עמוסה.</p>
+              <p class="info-card-need"><strong>מסלול מתאים:</strong> דומה לשגרת היומיום של המקבל.</p>
+            </article>
+          </div>
+        </div>
+
+        <p class="tip"><span aria-hidden="true">💡</span> <strong>כלל אצבע:</strong> נסחו את המטרה במשפט אחד ("היום נובה מתרגלת עצירות בשפת מדרכה ב-4 מעברים מרומזרים"). אם קשה לנסח, עוד לא הגיע הזמן לבחור מסלול.</p>
+      </div>
+    </section>
+
+    <!-- ================= 2. Reading route environment ================= -->
+    <section id="environment" class="section section-alt" aria-labelledby="env-title">
+      <div class="container">
+        <p class="section-kicker">שלב 2</p>
+        <h2 id="env-title">קוראים את מאפייני הסביבה במסלול</h2>
+        <p class="section-intro">כל מאפיין במסלול יכול <strong>לתמוך</strong> במטרה, או <strong>לחייב לשקול</strong> אפשרות אחרת. פתחו כל מאפיין כדי לראות מה כדאי לבדוק בו.</p>
+
+        <div class="accordion env-accordion" id="envAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="env-h1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#env-c1" aria-expanded="true" aria-controls="env-c1">
+                מעברי חצייה ושפות מדרכה
+              </button>
+            </h3>
+            <div id="env-c1" class="accordion-collapse collapse show" aria-labelledby="env-h1" data-bs-parent="#envAccordion">
+              <div class="accordion-body env-body">
+                <p class="mb-0">כמה מעברים יש? מרומזרים או לא? יש שפות מדרכה מונמכות? בשלב העבודה העירונית אלה "חומרי הגלם" של האימון.</p>
+                <figure class="env-figure">
+                  <svg class="env-art" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+                    <defs>
+                      <filter id="artShadow1" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="2" dy="3" stdDeviation="1.2" flood-color="#4A2A10" flood-opacity="0.3"/>
+                      </filter>
+                      <pattern id="pave1" width="14" height="14" patternUnits="userSpaceOnUse">
+                        <rect width="14" height="14" fill="#E9E2D3"/>
+                        <path d="M0 0.5 H14 M0.5 0 V14" stroke="#D3C7AE" stroke-width="1"/>
+                      </pattern>
+                    </defs>
+                    <rect width="320" height="180" fill="url(#pave1)"/>
+                    <g filter="url(#artShadow1)">
+                      <rect class="roof roof-a" x="8" y="8" width="96" height="44" rx="3"/>
+                      <rect class="roof roof-b" x="8" y="128" width="96" height="44" rx="3"/>
+                      <rect class="roof roof-c" x="216" y="8" width="96" height="44" rx="3"/>
+                      <rect class="roof roof-a" x="216" y="128" width="96" height="44" rx="3"/>
+                    </g>
+                    <use href="#mapTree" x="20" y="58" width="18" height="18"/>
+                    <use href="#mapTree" x="282" y="104" width="18" height="18"/>
+                    <rect class="road" x="130" y="0" width="60" height="180"/>
+                    <path class="lane-dash" d="M160 0 V180"/>
+                    <g class="zebra">
+                      <rect x="133" y="78" width="5" height="24"/><rect x="142" y="78" width="5" height="24"/><rect x="151" y="78" width="5" height="24"/>
+                      <rect x="164" y="78" width="5" height="24"/><rect x="173" y="78" width="5" height="24"/><rect x="182" y="78" width="5" height="24"/>
+                      <rect x="130" y="70" width="30" height="2.5"/><rect x="160" y="107.5" width="30" height="2.5"/>
+                    </g>
+                    <rect class="map-ramp" x="121" y="80" width="9" height="20" rx="1"/>
+                    <rect class="map-ramp" x="190" y="80" width="9" height="20" rx="1"/>
+                    <g class="art-signal">
+                      <rect x="106" y="48" width="14" height="28" rx="3"/>
+                      <circle class="art-signal-red" cx="113" cy="56" r="4.2"/>
+                      <circle class="art-signal-green" cx="113" cy="68" r="4.2"/>
+                    </g>
+                    <g class="art-car-pass"><use href="#mapCar" class="car-2" x="-15" y="-6.5" width="30" height="13" transform="rotate(90)"/></g>
+                    <g class="art-car-stop"><use href="#mapCar" class="car-1" x="-15" y="-6.5" width="30" height="13" transform="rotate(-90)"/></g>
+                    <g class="art-wait-ring"><circle cx="108" cy="90" r="24"/></g>
+                    <g class="art-team art-team-cross" filter="url(#artShadow1)"><use href="#artTeam" x="-22" y="-22" width="44" height="44"/></g>
+                    <text class="art-map-label art-wait-label" x="70" y="122" text-anchor="middle">עוצרים בשפה</text>
+                  </svg>
+                  <figcaption>נובה עוצרת בשפת המדרכה המונמכת, מחכה שהמכונית תעבור ושהאור יתחלף לירוק, ורק אז חוצה במעבר. כל מעבר בדרך הוא עוד חזרה על העצירה.</figcaption>
+                  <button type="button" class="btn btn-sm btn-outline-primary env-replay"><span class="env-replay-icon" aria-hidden="true">▶</span> <span class="env-replay-label">הפעלת האנימציה</span><span class="visually-hidden"> של האיור: מעבר חצייה</span></button>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="env-h2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#env-c2" aria-expanded="false" aria-controls="env-c2">
+                עומס תנועה והולכי רגל
+              </button>
+            </h3>
+            <div id="env-c2" class="accordion-collapse collapse" aria-labelledby="env-h2" data-bs-parent="#envAccordion">
+              <div class="accordion-body env-body">
+                <p class="mb-0">תנועה מתונה מאתגרת בלי להציף. צמתים ראשיים, שווקים ותחנות עמוסות מתאימים לשלבים מתקדמים ולכלב רענן.</p>
+                <figure class="env-figure">
+                  <svg class="env-art" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+                    <defs>
+                      <filter id="artShadow2" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="2" dy="3" stdDeviation="1.2" flood-color="#4A2A10" flood-opacity="0.3"/>
+                      </filter>
+                      <!-- Paving tiles: used only on the two sidewalks -->
+                      <pattern id="pave2" width="12" height="12" patternUnits="userSpaceOnUse">
+                        <rect width="12" height="12" fill="#EFE7D6"/>
+                        <path d="M0 0.5 H12 M0.5 0 V12" stroke="#D6CAB2" stroke-width="1"/>
+                      </pattern>
+                    </defs>
+                    <rect class="map-ground" width="320" height="180"/>
+                    <!-- Buildings along both sidewalks -->
+                    <g filter="url(#artShadow2)">
+                      <rect class="roof roof-a" x="2" y="-4" width="104" height="17" rx="2"/>
+                      <rect class="roof roof-c" x="110" y="-4" width="100" height="17" rx="2"/>
+                      <rect class="roof roof-b" x="214" y="-4" width="104" height="17" rx="2"/>
+                      <rect class="roof roof-b" x="2" y="163" width="104" height="20" rx="2"/>
+                      <rect class="roof roof-a" x="110" y="163" width="100" height="20" rx="2"/>
+                      <rect class="roof roof-c" x="214" y="163" width="104" height="20" rx="2"/>
+                    </g>
+                    <!-- Sidewalk 1 (calm) · curb · street · curb · sidewalk 2 (crowded) -->
+                    <rect class="art-sidewalk" x="0" y="14" width="320" height="50" fill="url(#pave2)"/>
+                    <rect class="art-curbstone" x="0" y="64" width="320" height="4"/>
+                    <rect class="road" x="0" y="68" width="320" height="20"/>
+                    <path class="lane-dash" d="M0 78 H320"/>
+                    <rect class="art-curbstone" x="0" y="88" width="320" height="4"/>
+                    <rect class="art-sidewalk" x="0" y="92" width="320" height="70" fill="url(#pave2)"/>
+
+                    <!-- Calm sidewalk: wide gaps, steady pace -->
+                    <g class="art-walkers-calm"><use href="#artWalker" class="walker-b" x="139" y="43" width="22" height="22"/><use href="#artWalker" class="walker-d" x="9" y="43" width="22" height="22"/></g>
+                    <g class="art-team art-team-calm" filter="url(#artShadow2)"><use href="#artTeam" x="-22" y="-22" width="44" height="44"/></g>
+
+                    <!-- Crowded sidewalk: people from every direction, stop-and-go -->
+                    <g class="art-walkers-top"><use href="#artWalker" class="walker-a" x="29" y="90" width="22" height="22"/><use href="#artWalker" class="walker-b" x="55" y="90" width="22" height="22"/><use href="#artWalker" class="walker-c" x="83" y="90" width="22" height="22"/><use href="#artWalker" class="walker-d" x="111" y="90" width="22" height="22"/><use href="#artWalker" class="walker-e" x="139" y="90" width="22" height="22"/><use href="#artWalker" class="walker-a" x="167" y="90" width="22" height="22"/><use href="#artWalker" class="walker-b" x="195" y="90" width="22" height="22"/><use href="#artWalker" class="walker-c" x="225" y="90" width="22" height="22"/><use href="#artWalker" class="walker-d" x="253" y="90" width="22" height="22"/><use href="#artWalker" class="walker-e" x="281" y="90" width="22" height="22"/></g>
+                    <g class="art-walkers-bottom"><use href="#artWalker" class="walker-c" x="9" y="138" width="22" height="22"/><use href="#artWalker" class="walker-d" x="37" y="138" width="22" height="22"/><use href="#artWalker" class="walker-e" x="65" y="138" width="22" height="22"/><use href="#artWalker" class="walker-a" x="93" y="138" width="22" height="22"/><use href="#artWalker" class="walker-b" x="121" y="138" width="22" height="22"/><use href="#artWalker" class="walker-c" x="149" y="138" width="22" height="22"/><use href="#artWalker" class="walker-d" x="177" y="138" width="22" height="22"/><use href="#artWalker" class="walker-e" x="205" y="138" width="22" height="22"/><use href="#artWalker" class="walker-a" x="233" y="138" width="22" height="22"/><use href="#artWalker" class="walker-b" x="261" y="138" width="22" height="22"/><use href="#artWalker" class="walker-c" x="289" y="138" width="22" height="22"/></g>
+                    <g class="art-walkers-ahead"><use href="#artWalker" class="walker-b" x="141" y="115" width="22" height="22"/><use href="#artWalker" class="walker-c" x="169" y="115" width="22" height="22"/><use href="#artWalker" class="walker-d" x="199" y="115" width="22" height="22"/><use href="#artWalker" class="walker-e" x="229" y="115" width="22" height="22"/><use href="#artWalker" class="walker-a" x="259" y="115" width="22" height="22"/><use href="#artWalker" class="walker-b" x="287" y="115" width="22" height="22"/></g>
+                    <g class="art-team art-team-crowd" filter="url(#artShadow2)"><use href="#artTeam" x="-22" y="-22" width="44" height="44"/></g>
+
+                    <!-- One clear label per sidewalk (on the buildings), verdicts appear at the end -->
+                    <g class="art-tag"><rect x="222" y="0" width="94" height="14" rx="4"/><text x="269" y="11" text-anchor="middle">מדרכה רגועה</text></g>
+                    <g class="art-verdict art-verdict-ok"><rect x="6" y="-1" width="56" height="15" rx="7.5"/><text x="34" y="10.5" text-anchor="middle">מתאים</text></g>
+                    <g class="art-tag"><rect x="222" y="165" width="94" height="14" rx="4"/><text x="269" y="176" text-anchor="middle">מדרכה עמוסה</text></g>
+                    <g class="art-verdict art-verdict-bad"><rect x="6" y="165" width="92" height="15" rx="7.5"/><text x="52" y="176.5" text-anchor="middle">עומס גבוה מדי</text></g>
+                  </svg>
+                  <figcaption>על מדרכה רגועה יש מרווחים נוחים בין הולכי הרגל, ונובה והמאמן הולכים בקצב קבוע. על מדרכה עמוסה הולכי הרגל צפופים ובאים מכל הכיוונים, ונובה נאלצת לעצור שוב ושוב- עומס חושי ופיזי גבוה מדי לכלבה עייפה בשלב ב'.</figcaption>
+                  <button type="button" class="btn btn-sm btn-outline-primary env-replay"><span class="env-replay-icon" aria-hidden="true">▶</span> <span class="env-replay-label">הפעלת האנימציה</span><span class="visually-hidden"> של האיור: עומס תנועה</span></button>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="env-h3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#env-c3" aria-expanded="false" aria-controls="env-c3">
+                מכשולים והסחות
+              </button>
+            </h3>
+            <div id="env-c3" class="accordion-collapse collapse" aria-labelledby="env-h3" data-bs-parent="#envAccordion">
+              <div class="accordion-body env-body">
+                <p class="mb-0">עבודות בנייה, פיגומים, גינת כלבים או ריחות אוכל. מכשול צפוי אחד יכול להיות תרגול טוב, אבל ריבוי הסחות פוגע במיקוד במטרה.</p>
+                <figure class="env-figure">
+                  <svg class="env-art" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+                    <defs>
+                      <filter id="artShadow3" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="2" dy="3" stdDeviation="1.2" flood-color="#4A2A10" flood-opacity="0.3"/>
+                      </filter>
+                      <pattern id="pave3" width="14" height="14" patternUnits="userSpaceOnUse">
+                        <rect width="14" height="14" fill="#E9E2D3"/>
+                        <path d="M0 0.5 H14 M0.5 0 V14" stroke="#D3C7AE" stroke-width="1"/>
+                      </pattern>
+                      <pattern id="hazard3" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <rect width="8" height="8" fill="#F9B800"/><rect width="4" height="8" fill="#2B2118"/>
+                      </pattern>
+                    </defs>
+                    <rect width="320" height="180" fill="url(#pave3)"/>
+                    <rect class="road" x="150" y="0" width="20" height="180"/>
+                    <path class="lane-dash" d="M160 0 V180"/>
+                    <!-- Right (read first in RTL): one expected obstacle -->
+                    <g filter="url(#artShadow3)">
+                      <rect class="roof roof-b" x="290" y="8" width="26" height="72" rx="3"/>
+                      <rect class="roof roof-c" x="290" y="90" width="26" height="82" rx="3"/>
+                    </g>
+                    <text class="art-map-label" x="232" y="17" text-anchor="middle">מכשול אחד</text>
+                    <rect x="226" y="84" width="40" height="8" fill="url(#hazard3)"/>
+                    <path class="map-cone" d="M222 96 l5 -12 l5 12 Z M262 96 l5 -12 l5 12 Z"/>
+                    <path class="art-route-casing" d="M246 176 L246 126 L210 102 L210 76 L246 54 L246 34"/>
+                    <path class="art-route art-route-good" d="M246 176 L246 126 L210 102 L210 76 L246 54 L246 34"/>
+                    <g class="art-team art-team-around" filter="url(#artShadow3)"><use href="#artTeam" x="-22" y="-22" width="44" height="44"/></g>
+                    <text class="art-map-label art-small-label" x="204" y="159" text-anchor="middle">מיקוד</text>
+                    <rect class="art-meter" x="180" y="164" width="48" height="8" rx="4"/>
+                    <rect class="art-meter-fill art-meter-good" x="180" y="164" width="43" height="8" rx="4"/>
+                    <!-- Left: many distractions, all visible from the start -->
+                    <text class="art-map-label" x="76" y="17" text-anchor="middle">הרבה הסחות</text>
+                    <rect class="map-dogpark" x="6" y="38" width="50" height="52" rx="5"/>
+                    <use href="#artDog" class="art-other-dog" x="12" y="50" width="34" height="34"/>
+                    <path class="map-cone" d="M108 78 l5 -12 l5 12 Z M124 82 l5 -12 l5 12 Z"/>
+                    <rect x="104" y="84" width="34" height="5" fill="url(#hazard3)"/>
+                    <circle class="art-ball" cx="30" cy="128" r="6"/>
+                    <rect class="stall stall-a" x="100" y="100" width="20" height="14" rx="2"/>
+                    <rect class="stall stall-b" x="122" y="100" width="20" height="14" rx="2"/>
+                    <g><use href="#artWalker" class="walker-b" x="97" y="123" width="22" height="22"/><use href="#artWalker" class="walker-c" x="115" y="129" width="22" height="22"/><use href="#artWalker" class="walker-a" x="129" y="117" width="22" height="22"/></g>
+                    <!-- Attention rings: each distraction lights up as the path is pulled towards it -->
+                    <circle class="art-pull art-pull-1" cx="122" cy="120" r="26"/>
+                    <circle class="art-pull art-pull-2" cx="30" cy="128" r="13"/>
+                    <circle class="art-pull art-pull-3" cx="121" cy="78" r="19"/>
+                    <circle class="art-pull art-pull-4" cx="31" cy="64" r="32"/>
+                    <path class="art-route-casing" d="M76 176 L76 152 L104 132 L46 120 L98 92 L58 64 L80 44"/>
+                    <path class="art-route art-route-bad" d="M76 176 L76 152 L104 132 L46 120 L98 92 L58 64 L80 44"/>
+                    <g class="art-team art-team-zigzag" filter="url(#artShadow3)"><use href="#artTeam" x="-22" y="-22" width="44" height="44"/></g>
+                    <text class="art-map-label art-small-label" x="32" y="159" text-anchor="middle">מיקוד</text>
+                    <rect class="art-meter" x="8" y="164" width="48" height="8" rx="4"/>
+                    <rect class="art-meter-fill art-meter-low" x="8" y="164" width="48" height="8" rx="4"/>
+                  </svg>
+                  <figcaption>מכשול אחד: נובה עוקפת אותו והמיקוד נשאר גבוה. הרבה הסחות יחד (שוק והמון אנשים, כדור, עבודות בנייה וגינת כלבים): כל אחת מושכת את נובה הצידה, הדרך מתפזרת והמיקוד יורד.</figcaption>
+                  <button type="button" class="btn btn-sm btn-outline-primary env-replay"><span class="env-replay-icon" aria-hidden="true">▶</span> <span class="env-replay-label">הפעלת האנימציה</span><span class="visually-hidden"> של האיור: מכשולים והסחות</span></button>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="env-h4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#env-c4" aria-expanded="false" aria-controls="env-c4">
+                משטח, צל ונקודות מנוחה
+              </button>
+            </h3>
+            <div id="env-c4" class="accordion-collapse collapse" aria-labelledby="env-h4" data-bs-parent="#envAccordion">
+              <div class="accordion-body env-body">
+                <p class="mb-0">אספלט חשוף מתחמם מאוד. מדרכות מוצלות, ברזיות ומקומות לעצירה מאפשרים לשמור על הכלב גם ביום חם.</p>
+                <figure class="env-figure">
+                  <svg class="env-art" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+                    <defs>
+                      <filter id="artShadow4" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="2" dy="3" stdDeviation="1.2" flood-color="#4A2A10" flood-opacity="0.3"/>
+                      </filter>
+                      <pattern id="pave4" width="14" height="14" patternUnits="userSpaceOnUse">
+                        <rect width="14" height="14" fill="#E9E2D3"/>
+                        <path d="M0 0.5 H14 M0.5 0 V14" stroke="#D3C7AE" stroke-width="1"/>
+                      </pattern>
+                    </defs>
+                    <rect width="320" height="180" fill="url(#pave4)"/>
+                    <!-- Left: open asphalt lot in the sun -->
+                    <rect class="road" x="0" y="0" width="150" height="180"/>
+                    <path class="art-parking" d="M10 0 V44 M50 0 V44 M90 0 V44 M130 0 V44 M10 136 V180 M50 136 V180 M90 136 V180 M130 136 V180"/>
+                    <path class="art-heat" d="M24 66 q6 -6 12 0 t12 0 t12 0 M70 92 q6 -6 12 0 t12 0 t12 0 M22 154 q6 -6 12 0 t12 0 t12 0"/>
+                    <text class="art-map-label" x="75" y="22" text-anchor="middle">אספלט חשוף</text>
+                    <g class="art-verdict art-verdict-bad"><rect x="34" y="30" width="82" height="17" rx="8.5"/><text x="75" y="42.5" text-anchor="middle">חם לכפות</text></g>
+                    <!-- Right: shaded sidewalk with a water fountain -->
+                    <g class="art-tree-shadows">
+                      <ellipse cx="186" cy="92" rx="26" ry="20"/><ellipse cx="238" cy="92" rx="26" ry="20"/><ellipse cx="290" cy="92" rx="26" ry="20"/>
+                    </g>
+                    <use href="#mapTree" x="160" y="52" width="44" height="44"/>
+                    <use href="#mapTree" x="212" y="52" width="44" height="44"/>
+                    <use href="#mapTree" x="264" y="52" width="44" height="44"/>
+                    <g filter="url(#artShadow4)"><rect class="roof roof-a" x="160" y="136" width="150" height="36" rx="3"/></g>
+                    <circle class="art-ripple" cx="290" cy="116" r="9"/>
+                    <circle class="map-water" cx="290" cy="116" r="9"/>
+                    <text class="art-map-label" x="236" y="22" text-anchor="middle">צל וברזייה</text>
+                    <g class="art-verdict art-verdict-ok"><rect x="206" y="30" width="60" height="17" rx="8.5"/><text x="236" y="42.5" text-anchor="middle">נעים</text></g>
+                    <g class="art-team art-team-shade" filter="url(#artShadow4)"><use href="#artTeam" x="-22" y="-22" width="44" height="44"/></g>
+                  </svg>
+                  <figcaption>האספלט החשוף בשמש חם מדי לכפות. נובה עוברת למדרכה המוצלת ועוצרת לשתות ולנוח ליד הברזייה.</figcaption>
+                  <button type="button" class="btn btn-sm btn-outline-primary env-replay"><span class="env-replay-icon" aria-hidden="true">▶</span> <span class="env-replay-label">הפעלת האנימציה</span><span class="visually-hidden"> של האיור: משטח וצל</span></button>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. Time and departure conditions ================= -->
+    <section id="conditions" class="section" aria-labelledby="cond-title">
+      <div class="container">
+        <p class="section-kicker">שלב 3</p>
+        <h2 id="cond-title">מתאימים לזמן ולתנאי היציאה</h2>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-6">
+            <p>גם מסלול שמתאים למטרה עלול להיפסל בגלל תנאי היום. לפני היציאה, השוו את הנתונים של המסלול לנתונים של היום:</p>
+            <ul class="conditions-list">
+              <li><strong>זמן:</strong> משך המסלול, פלוס מרווח למנוחה ולמשוב, צריך להיכנס בזמן שעומד לרשותכם.</li>
+              <li><strong>חום:</strong> הניחו את גב היד על המדרכה ל-7 שניות. אם זה חם מדי ליד, זה חם מדי לכפות.</li>
+              <li><strong>מצב הכלב:</strong> כלב עייף מאימון קודם יצליח יותר במסלול קצר וממוקד.</li>
+              <li><strong>מזג אוויר וראות:</strong> גשם, רוח או חשכה משנים את רמת הקושי.</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <fieldset class="go-checklist" id="goChecklist" aria-describedby="goStatus">
+              <legend>שלוש שאלות שצריכות לקבל "כן" לפני יציאה</legend>
+              <p class="small-note">סמנו ☑️ כל שאלה שהתשובה עליה היא "כן".</p>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="go-goal">
+                <label class="form-check-label" for="go-goal">המסלול מתרגל את <strong>מטרת</strong> השלב?</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="go-time">
+                <label class="form-check-label" for="go-time">המסלול נכנס ב<strong>זמן</strong> שיש לי?</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="go-safe">
+                <label class="form-check-label" for="go-safe">המסלול בטוח ב<strong>תנאים</strong> של היום?</label>
+              </div>
+              <p id="goStatus" class="go-status" aria-live="polite">סומנו 0 מתוך 3</p>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. Example case + 3 suggested routes ================= -->
+    <section id="case" class="section section-alt" aria-labelledby="case-title">
+      <div class="container">
+        <p class="section-kicker">מקרה לדוגמא</p>
+        <h2 id="case-title">המקרה היומי והמסלולים המוצעים</h2>
+
+        <article class="case-card" aria-labelledby="case-card-title">
+          <h3 id="case-card-title">נובה, לברדור בת שנתיים</h3>
+          <!-- Four separate facts: equal spacing, with a short divider in the middle of each gap -->
+          <div class="case-facts">
+            <dl class="case-fact"><dt>שלב בתוכנית</dt><dd>שלב ב'- עבודה עירונית</dd></dl>
+            <span class="case-fact-sep" aria-hidden="true"></span>
+            <dl class="case-fact"><dt>מטרת האימון</dt><dd>עצירות בשפת מדרכה וחצייה במעברים מרומזרים, בתנועה מתונה</dd></dl>
+            <span class="case-fact-sep" aria-hidden="true"></span>
+            <dl class="case-fact"><dt>זמן זמין</dt><dd>40 דקות</dd></dl>
+            <span class="case-fact-sep" aria-hidden="true"></span>
+            <dl class="case-fact"><dt>תנאי יציאה</dt><dd>אחר צהריים חם (31°C). נובה מעט עייפה מאימון הבוקר</dd></dl>
+          </div>
+        </article>
+
+        <div class="row g-4 mt-1">
+          <div class="col-md-4">
+            <article class="card route-card route-a h-100" aria-labelledby="route-a-title">
+              <div class="card-body">
+                <p class="route-letter" aria-hidden="true">A</p>
+                <h3 id="route-a-title" class="card-title">לולאת הפארק</h3>
+                <dl class="route-data">
+                  <div><dt>משך</dt><dd>25 דקות</dd></div>
+                  <div><dt>משטח</dt><dd>שבילי דשא וחצץ, מוצל</dd></div>
+                  <div><dt>תנועה</dt><dd>אין כלי רכב</dd></div>
+                  <div><dt>מעברי חצייה</dt><dd>אין</dd></div>
+                  <div><dt>הסחות</dt><dd>גינת כלבים בסמוך</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card route-card route-b h-100" aria-labelledby="route-b-title">
+              <div class="card-body">
+                <p class="route-letter" aria-hidden="true">B</p>
+                <h3 id="route-b-title" class="card-title">רחוב הרצל- מרכז העיר</h3>
+                <dl class="route-data">
+                  <div><dt>משך</dt><dd>60 דקות</dd></div>
+                  <div><dt>משטח</dt><dd>אספלט חשוף, ללא צל</dd></div>
+                  <div><dt>תנועה</dt><dd>כבדה, צומת ראשי</dd></div>
+                  <div><dt>מעברי חצייה</dt><dd>6 מרומזרים</dd></div>
+                  <div><dt>הסחות</dt><dd>שוק הומה ועבודות בנייה</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="card route-card route-c h-100" aria-labelledby="route-c-title">
+              <div class="card-body">
+                <p class="route-letter" aria-hidden="true">C</p>
+                <h3 id="route-c-title" class="card-title">שכונת הגפן</h3>
+                <dl class="route-data">
+                  <div><dt>משך</dt><dd>35 דקות</dd></div>
+                  <div><dt>משטח</dt><dd>מדרכות מוצלות, ברזייה בדרך</dd></div>
+                  <div><dt>תנועה</dt><dd>מתונה</dd></div>
+                  <div><dt>מעברי חצייה</dt><dd>4 מרומזרים, שפות מונמכות</dd></div>
+                  <div><dt>הסחות</dt><dd>מעטות</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. Mini-game: small world map ================= -->
+    <section id="game" class="section" aria-labelledby="game-title">
+      <div class="container">
+        <p class="section-kicker">משחקון</p>
+        <h2 id="game-title">עולם קטן: בונים את המסלול של נובה</h2>
+        <p class="section-intro">לפניכם השכונה במבט מלמעלה, ובה 10 נקודות ממוספרות. בנו בעצמכם את המסלול של נובה: לחצו על הנקודות <strong>שמתאימות לאימון שלה היום</strong> (במפה או ברשימה), לפי הסדר שבו הייתם עוברים בהן. קו המסלול יוצא ממרכז ההדרכה ומתעדכן בכל לחיצה, ואפשר ללחוץ על מרכז ההדרכה כדי לחזור אליו בסוף. בסוף לחצו "בדיקת המסלול".</p>
+
+        <!-- Map and element panel share one row height (xl and up); below xl the panel sits under the map -->
+        <div class="row g-4 game-row">
+          <div class="col-xl-7 d-flex flex-column">
+            <div class="map-frame">
+              <!-- Decorative aerial map; the accessible controls are the element list beside it.
+                   No routes or zones are pre-drawn: the learner builds the route (script.js). -->
+              <svg id="worldMap" class="world-map" viewBox="0 0 800 480" aria-hidden="true" focusable="false">
+                <defs>
+                  <filter id="roofShadow" x="-10%" y="-10%" width="130%" height="130%">
+                    <feDropShadow dx="3" dy="4" stdDeviation="1.5" flood-color="#4A2A10" flood-opacity="0.3"/>
+                  </filter>
+                  <pattern id="hazardStripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="12" height="12" fill="#F9B800"/>
+                    <rect width="6" height="12" fill="#2B2118"/>
+                  </pattern>
+                  <symbol id="mapCar" viewBox="0 0 30 13">
+                    <rect width="30" height="13" rx="4" fill="currentColor"/>
+                    <rect x="19" y="2" width="6" height="9" rx="2" fill="#CFE3F2"/>
+                    <rect x="4" y="2" width="5" height="9" rx="2" fill="#CFE3F2" opacity="0.7"/>
+                  </symbol>
+                  <!-- Step 2 illustrations: trainer and guide dog seen from above, facing right -->
+                  <symbol id="artDog" viewBox="-25 -25 50 50">
+                    <!-- Guide dog from above: tail, four paws, body, harness, head with floppy ears, muzzle and nose -->
+                    <path d="M-12 4 q-6 0 -9 -5" fill="none" stroke="#7A3A0A" stroke-width="3.4" stroke-linecap="round"/>
+                    <path d="M-12 4 q-6 0 -9 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <g fill="currentColor" stroke="#7A3A0A" stroke-width="0.8">
+                      <ellipse cx="-7.5" cy="-1.8" rx="2.8" ry="2.1"/><ellipse cx="-7.5" cy="9.8" rx="2.8" ry="2.1"/>
+                      <ellipse cx="6.5" cy="-1.8" rx="2.8" ry="2.1"/><ellipse cx="6.5" cy="9.8" rx="2.8" ry="2.1"/>
+                    </g>
+                    <ellipse cx="-0.5" cy="4" rx="11.5" ry="5.4" fill="currentColor" stroke="#7A3A0A" stroke-width="1"/>
+                    <circle cx="13.5" cy="4" r="5" fill="currentColor" stroke="#7A3A0A" stroke-width="1"/>
+                    <ellipse cx="11" cy="-0.6" rx="3.4" ry="1.9" transform="rotate(-28 11 -0.6)" fill="#A8742A" stroke="#7A3A0A" stroke-width="0.6"/>
+                    <ellipse cx="11" cy="8.6" rx="3.4" ry="1.9" transform="rotate(28 11 8.6)" fill="#A8742A" stroke="#7A3A0A" stroke-width="0.6"/>
+                    <ellipse cx="18.6" cy="4" rx="3.2" ry="2.5" fill="#E8C27A" stroke="#7A3A0A" stroke-width="0.8"/>
+                    <circle cx="21.3" cy="4" r="1.2" fill="#2B2118"/>
+                    <circle cx="15.2" cy="2.2" r="0.7" fill="#2B2118"/><circle cx="15.2" cy="5.8" r="0.7" fill="#2B2118"/>
+                  </symbol>
+                  <symbol id="artTeam" viewBox="-25 -25 50 50">
+                    <use href="#artDog" x="-25" y="-25" width="50" height="50" color="#D9A441"/>
+                    <rect x="1" y="-1.6" width="3.2" height="11.2" rx="1" fill="#F9B800" stroke="#7A3A0A" stroke-width="0.6"/>
+                    <path d="M2.6 -1.4 L0.5 -8" stroke="#4A2A10" stroke-width="1.6" stroke-linecap="round"/>
+                    <ellipse cx="-2" cy="-11" rx="5.4" ry="8.4" fill="#2F6FB0" stroke="#1F3A68" stroke-width="1"/>
+                    <circle cx="-1" cy="-11" r="4.3" fill="#6B4A2A" stroke="#4A2A10" stroke-width="0.8"/>
+                  </symbol>
+                  <symbol id="artWalker" viewBox="-8 -8 16 16">
+                    <ellipse rx="3.8" ry="5.8" fill="currentColor" stroke="#4A2A10" stroke-width="0.7"/>
+                    <circle r="2.9" fill="#6B4A2A" stroke="#4A2A10" stroke-width="0.5"/>
+                  </symbol>
+                  <symbol id="mapTree" viewBox="-10 -10 20 20">
+                    <circle r="9.5" class="tree-crown"/>
+                    <circle cx="-2.5" cy="-2.5" r="4" class="tree-light"/>
+                  </symbol>
+                </defs>
+
+                <!-- Ground (sidewalks) -->
+                <rect class="map-ground" width="800" height="480"/>
+
+                <!-- Park (south-west) -->
+                <rect class="map-park" x="0" y="338" width="232" height="142"/>
+                <path class="map-park-path" d="M232 352 C 170 360, 150 400, 110 395 S 30 380, 0 410"/>
+                <ellipse class="map-lawn" cx="62" cy="438" rx="56" ry="34"/>
+                <rect class="map-dogpark" x="150" y="396" width="74" height="76" rx="6"/>
+                <circle class="map-water" cx="120" cy="365" r="9"/>
+                <g class="map-trees">
+                  <use href="#mapTree" x="0" y="338" width="22" height="22"/>
+                  <use href="#mapTree" x="18" y="350" width="26" height="26"/>
+                  <use href="#mapTree" x="196" y="342" width="24" height="24"/>
+                  <use href="#mapTree" x="128" y="402" width="20" height="20"/>
+                  <use href="#mapTree" x="122" y="446" width="24" height="24"/>
+                  <use href="#mapTree" x="58" y="366" width="20" height="20"/>
+                </g>
+
+                <!-- Buildings (roofs) -->
+                <g class="map-buildings" filter="url(#roofShadow)">
+                  <!-- North-west -->
+                  <rect class="roof roof-a" x="12" y="10" width="95" height="58" rx="3"/>
+                  <rect class="roof roof-b" x="118" y="10" width="104" height="44" rx="3"/>
+                  <rect class="roof roof-c" x="84" y="64" width="138" height="40" rx="3"/>
+                  <rect class="roof roof-b" x="12" y="78" width="60" height="26" rx="3"/>
+                  <!-- North-centre -->
+                  <rect class="roof roof-b" x="278" y="10" width="100" height="52" rx="3"/>
+                  <path class="roof roof-a" d="M388 10 H490 V102 H388 Z M410 32 V80 H468 V32 Z" fill-rule="evenodd"/>
+                  <rect class="roof roof-c" x="278" y="70" width="100" height="32" rx="3"/>
+                  <!-- North-east -->
+                  <rect class="roof roof-c" x="548" y="10" width="50" height="92" rx="3"/>
+                  <!-- West: training center's neighbours -->
+                  <rect class="roof roof-b" x="12" y="172" width="45" height="120" rx="3"/>
+                  <rect class="roof roof-a" x="185" y="172" width="38" height="120" rx="3"/>
+                  <!-- Centre -->
+                  <rect class="roof roof-a" x="278" y="170" width="100" height="34" rx="3"/>
+                  <rect class="roof roof-c" x="388" y="170" width="102" height="34" rx="3"/>
+                  <rect class="roof roof-b" x="278" y="248" width="90" height="46" rx="3"/>
+                  <rect class="roof roof-a" x="378" y="248" width="112" height="46" rx="3"/>
+                  <!-- South-centre -->
+                  <rect class="roof roof-c" x="280" y="350" width="60" height="44" rx="3"/>
+                  <rect class="roof roof-a" x="352" y="350" width="60" height="44" rx="3"/>
+                  <rect class="roof roof-b" x="424" y="350" width="66" height="44" rx="3"/>
+                  <rect class="roof roof-b" x="280" y="412" width="88" height="58" rx="3"/>
+                  <rect class="roof roof-c" x="380" y="412" width="110" height="58" rx="3"/>
+                  <!-- South-east -->
+                  <rect class="roof roof-a" x="552" y="350" width="108" height="56" rx="3"/>
+                  <rect class="roof roof-b" x="674" y="350" width="116" height="56" rx="3"/>
+                  <rect class="roof roof-c" x="552" y="420" width="238" height="52" rx="3"/>
+                </g>
+                <!-- Rooftop details (AC units, solar panels) -->
+                <g class="roof-detail">
+                  <rect x="24" y="20" width="10" height="8"/><rect x="40" y="20" width="10" height="8"/>
+                  <rect x="140" y="20" width="26" height="14"/><rect x="300" y="22" width="12" height="9"/>
+                  <rect x="400" y="20" width="16" height="8"/><rect x="290" y="258" width="20" height="12"/>
+                  <rect x="700" y="362" width="30" height="14"/><rect x="580" y="432" width="12" height="9"/>
+                  <rect x="440" y="424" width="26" height="12"/><rect x="200" y="200" width="12" height="9"/>
+                </g>
+
+                <!-- Pedestrian street with a row of trees (centre block) -->
+                <rect class="map-walkway" x="268" y="212" width="232" height="26"/>
+                <g class="map-trees">
+                  <use href="#mapTree" x="276" y="200" width="18" height="18"/>
+                  <use href="#mapTree" x="312" y="200" width="18" height="18"/>
+                  <use href="#mapTree" x="348" y="200" width="18" height="18"/>
+                  <use href="#mapTree" x="420" y="200" width="18" height="18"/>
+                  <use href="#mapTree" x="456" y="200" width="18" height="18"/>
+                  <use href="#mapTree" x="294" y="232" width="18" height="18"/>
+                  <use href="#mapTree" x="330" y="232" width="18" height="18"/>
+                  <use href="#mapTree" x="438" y="232" width="18" height="18"/>
+                  <use href="#mapTree" x="474" y="232" width="18" height="18"/>
+                  <!-- Trees between houses (south-centre) -->
+                  <use href="#mapTree" x="338" y="394" width="18" height="18"/>
+                  <use href="#mapTree" x="410" y="394" width="18" height="18"/>
+                </g>
+
+                <!-- Construction site (north-east) -->
+                <rect class="map-site" x="606" y="10" width="186" height="90" rx="4"/>
+                <rect class="map-site-frame" x="638" y="24" width="92" height="56"/>
+                <path class="map-site-frame" d="M638 24 L730 80 M730 24 L638 80 M684 24 V80"/>
+                <circle class="map-site-pile" cx="760" cy="40" r="14"/>
+                <rect x="606" y="98" width="186" height="7" fill="url(#hazardStripes)"/>
+                <path class="map-cone" d="M620 92 l6 -14 l6 14 Z M772 92 l6 -14 l6 14 Z M752 70 l6 -14 l6 14 Z"/>
+
+                <!-- Market (east): stalls and a crowd -->
+                <rect class="map-plaza" x="548" y="170" width="244" height="124" rx="4"/>
+                <g class="map-stalls">
+                  <rect class="stall stall-a" x="560" y="178" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-b" x="606" y="178" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-c" x="652" y="178" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-a" x="698" y="178" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-b" x="744" y="178" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-c" x="560" y="262" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-a" x="606" y="262" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-b" x="652" y="262" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-c" x="698" y="262" width="38" height="24" rx="2"/>
+                  <rect class="stall stall-a" x="744" y="262" width="38" height="24" rx="2"/>
+                </g>
+                <g class="map-crowd">
+                  <circle cx="568" cy="216" r="3.5"/><circle cx="584" cy="230" r="3.5"/><circle cx="600" cy="214" r="3.5"/>
+                  <circle cx="618" cy="242" r="3.5"/><circle cx="636" cy="222" r="3.5"/><circle cx="728" cy="214" r="3.5"/>
+                  <circle cx="742" cy="236" r="3.5"/><circle cx="760" cy="218" r="3.5"/><circle cx="776" cy="244" r="3.5"/>
+                  <circle cx="574" cy="248" r="3.5"/><circle cx="716" cy="248" r="3.5"/><circle cx="650" cy="250" r="3.5"/>
+                </g>
+
+                <!-- Roads -->
+                <g class="map-roads">
+                  <rect class="road road-main" x="0" y="112" width="800" height="50"/>
+                  <rect class="road" x="0" y="302" width="800" height="36"/>
+                  <rect class="road" x="232" y="0" width="36" height="480"/>
+                  <rect class="road" x="500" y="0" width="40" height="480"/>
+                </g>
+                <g class="lane-marks">
+                  <path class="lane-center" d="M0 135.5 H800 M0 138.5 H800"/>
+                  <path class="lane-dash" d="M0 124 H800 M0 150 H800 M0 320 H800 M250 0 V480 M520 0 V480"/>
+                </g>
+                <!-- Traffic island in the middle of the south road -->
+                <rect class="map-island" x="618" y="314" width="44" height="12" rx="6"/>
+
+                <!-- Zebra crossings (only some of them carry a numbered marker) -->
+                <g class="zebra">
+                  <!-- across the west street, north -->
+                  <rect x="235" y="60" width="4" height="22"/><rect x="243" y="60" width="4" height="22"/><rect x="251" y="60" width="4" height="22"/><rect x="259" y="60" width="4" height="22"/>
+                  <!-- main junction: four arms -->
+                  <rect x="503" y="92" width="4" height="16"/><rect x="511" y="92" width="4" height="16"/><rect x="519" y="92" width="4" height="16"/><rect x="527" y="92" width="4" height="16"/><rect x="535" y="92" width="4" height="16"/>
+                  <rect x="503" y="166" width="4" height="16"/><rect x="511" y="166" width="4" height="16"/><rect x="519" y="166" width="4" height="16"/><rect x="527" y="166" width="4" height="16"/><rect x="535" y="166" width="4" height="16"/>
+                  <rect x="478" y="115" width="16" height="4"/><rect x="478" y="123" width="16" height="4"/><rect x="478" y="131" width="16" height="4"/><rect x="478" y="139" width="16" height="4"/><rect x="478" y="147" width="16" height="4"/><rect x="478" y="155" width="16" height="4"/>
+                  <rect x="546" y="115" width="16" height="4"/><rect x="546" y="123" width="16" height="4"/><rect x="546" y="131" width="16" height="4"/><rect x="546" y="139" width="16" height="4"/><rect x="546" y="147" width="16" height="4"/><rect x="546" y="155" width="16" height="4"/>
+                  <!-- south road, at the traffic island -->
+                  <rect x="630" y="304" width="20" height="4"/><rect x="630" y="331" width="20" height="4"/>
+                  <!-- south road, west (no marker) -->
+                  <rect x="205" y="305" width="16" height="4"/><rect x="205" y="313" width="16" height="4"/><rect x="205" y="321" width="16" height="4"/><rect x="205" y="329" width="16" height="4"/>
+                  <!-- east street, south (lowered curbs) -->
+                  <rect x="503" y="400" width="4" height="20"/><rect x="511" y="400" width="4" height="20"/><rect x="519" y="400" width="4" height="20"/><rect x="527" y="400" width="4" height="20"/><rect x="535" y="400" width="4" height="20"/>
+                </g>
+                <!-- Lowered curb ramps -->
+                <path class="map-ramp" d="M492 400 l8 4 v12 l-8 4 Z M548 400 l-8 4 v12 l8 4 Z"/>
+
+                <!-- Traffic lights -->
+                <g class="traffic-light">
+                  <rect x="220" y="46" width="9" height="22" rx="2"/><rect x="489" y="96" width="9" height="22" rx="2"/>
+                  <rect x="542" y="164" width="9" height="22" rx="2"/><rect x="664" y="290" width="9" height="22" rx="2"/>
+                  <rect x="489" y="392" width="9" height="22" rx="2"/>
+                </g>
+
+                <!-- Cars: heavy traffic on the main road, light traffic elsewhere -->
+                <g class="map-cars">
+                  <use href="#mapCar" class="car-1" x="14" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-2" x="62" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-3" x="140" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-4" x="296" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-1" x="340" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-2" x="420" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-3" x="600" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-4" x="652" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-1" x="744" y="117" width="30" height="13"/>
+                  <use href="#mapCar" class="car-4" x="36" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-3" x="104" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-2" x="188" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-1" x="318" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-3" x="396" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-2" x="578" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-4" x="700" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-3" x="760" y="143" width="30" height="13"/>
+                  <use href="#mapCar" class="car-2" x="300" y="306" width="30" height="13"/>
+                  <use href="#mapCar" class="car-1" x="722" y="322" width="30" height="13"/>
+                  <use href="#mapCar" class="car-4" x="236" y="236" width="30" height="13" transform="rotate(90 251 242)"/>
+                </g>
+
+                <!-- The learner's own route (drawn by script.js in click order; starts under the training center) -->
+                <g id="userRoute" class="user-route">
+                  <path class="user-route-casing" d=""/>
+                  <path class="user-route-line" d=""/>
+                </g>
+
+                <!-- Training center: start of every route; a click toggles "return here at the end"
+                     (pointer shortcut, mirrored by the #returnToCenter button) -->
+                <g class="start-point" id="mapStart" transform="translate(120 222)">
+                  <rect x="-48" y="-30" width="96" height="60" rx="6"/>
+                  <text y="-4">מרכז</text>
+                  <text y="15">ההדרכה</text>
+                </g>
+
+                <!-- Markers are injected here by script.js -->
+                <g id="mapMarkers"></g>
+              </svg>
+              <!-- The learner's route in click order (script.js), announced on every change -->
+              <p id="routeSummary" class="route-summary" aria-live="polite"></p>
+            </div>
+            <p class="small-note map-scroll-hint d-sm-none">גללו את המפה הצידה- אפשר גם לבחור מהרשימה שמתחת למפה.</p>
+          </div>
+
+          <div class="col-xl-5 d-flex flex-column">
+            <fieldset class="element-panel">
+              <legend>אלמנטים במפה</legend>
+              <p class="small-note" id="elementsHint">כל כפתור תואם למספר במפה ומוסיף עצירה למסלול. לחיצה נוספת מסירה אותה.</p>
+              <!-- Toggle buttons injected by script.js -->
+              <ul id="elementList" class="element-list" aria-describedby="elementsHint"></ul>
+              <!-- Optional last leg back to the start; display only (not graded, not sent to the LMS) -->
+              <button type="button" class="element-toggle return-toggle" id="returnToCenter" aria-pressed="false">
+                <span class="toggle-num" aria-hidden="true">⌂</span>
+                <span>חזרה למרכז ההדרכה בסוף המסלול</span>
+                <span class="toggle-state" aria-hidden="true"></span>
+              </button>
+              <p class="selected-count"><span id="selectedCount">0</span> אלמנטים נבחרו</p>
+              <div class="game-actions">
+                <button type="button" class="btn btn-primary" id="checkRouteBtn">בדיקת המסלול</button>
+                <button type="button" class="btn btn-outline-primary" id="resetGameBtn">איפוס</button>
+                <button type="button" class="btn btn-outline-primary compare-link" data-bs-toggle="offcanvas" data-bs-target="#routeCompare" aria-controls="routeCompare">השוואת מסלולים</button>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div id="gameFeedback" class="feedback-panel" aria-live="polite" tabindex="-1" hidden></div>
+      </div>
+    </section>
+
+    <!-- ================= 6. Summary assessment form ================= -->
+    <section id="quiz" class="section section-alt" aria-labelledby="quiz-title">
+      <div class="container narrow">
+        <p class="section-kicker">טופס מסכם</p>
+        <h2 id="quiz-title">לפני היציאה: בודקים את השיקולים</h2>
+        <p class="section-intro">ענו על כל השאלות לפי המקרה של נובה. שדות המסומנים ב-<span aria-hidden="true">*</span><span class="visually-hidden">כוכבית</span> הם חובה.</p>
+        <!-- Shown by scorm.js outside the LMS only -->
+        <p id="quizPracticeNote" class="practice-note" hidden></p>
+        <button type="button" class="btn btn-outline-primary compare-link mb-3" data-bs-toggle="offcanvas" data-bs-target="#routeCompare" aria-controls="routeCompare">השוואת מסלולים</button>
+
+        <div id="errorSummary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+        <form id="routeQuiz" novalidate>
+          <!-- Q0: trainer name (text); hidden by scorm.js when the LMS provides the name -->
+          <div class="quiz-block" id="trainerNameBlock">
+            <label for="trainerName" class="form-label q-title">שם המאמן/ת <span aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="trainerName" name="trainerName" autocomplete="name" required aria-describedby="trainerName-error">
+            <p class="field-error" id="trainerName-error"></p>
+          </div>
+
+          <!-- Q1: single choice -->
+          <fieldset class="quiz-block" id="q1" aria-describedby="q1-error q1-feedback">
+            <legend class="q-title">1. איזה מסלול מתאים ביותר לאימון של נובה היום? <span aria-hidden="true">*</span></legend>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q1" id="q1-a" value="A">
+              <label class="form-check-label" for="q1-a">A- לולאת הפארק</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q1" id="q1-b" value="B">
+              <label class="form-check-label" for="q1-b">B- רחוב הרצל, מרכז העיר</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q1" id="q1-c" value="C">
+              <label class="form-check-label" for="q1-c">C- שכונת הגפן</label>
+            </div>
+            <p class="field-error" id="q1-error"></p>
+            <div class="q-feedback" id="q1-feedback"></div>
+          </fieldset>
+
+          <!-- Q2: multiple choice -->
+          <fieldset class="quiz-block" id="q2" aria-describedby="q2-error q2-feedback">
+            <legend class="q-title">2. אילו שיקולים רלוונטיים לבדוק לפני היציאה? (בחרו את כל התשובות הנכונות) <span aria-hidden="true">*</span></legend>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="q2" id="q2-heat" value="heat">
+              <label class="form-check-label" for="q2-heat">טמפרטורת המדרכה בשעת היציאה</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="q2" id="q2-cafe" value="cafe">
+              <label class="form-check-label" for="q2-cafe">אם יש בדרך בית קפה טוב למאמן</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="q2" id="q2-crossings" value="crossings">
+              <label class="form-check-label" for="q2-crossings">מספר מעברי החצייה המרומזרים במסלול</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="q2" id="q2-time" value="time">
+              <label class="form-check-label" for="q2-time">משך המסלול לעומת הזמן הזמין</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="q2" id="q2-view" value="view">
+              <label class="form-check-label" for="q2-view">עד כמה הנוף במסלול יפה</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="q2" id="q2-energy" value="energy">
+              <label class="form-check-label" for="q2-energy">רמת האנרגיה של נובה אחרי אימון הבוקר</label>
+            </div>
+            <p class="field-error" id="q2-error"></p>
+            <div class="q-feedback" id="q2-feedback"></div>
+          </fieldset>
+
+          <!-- Q3: closed select -->
+          <div class="quiz-block" id="q3">
+            <label for="q3-select" class="form-label q-title">3. איזה נתון במקרה מחייב לפסול ראשון את מסלול B? <span aria-hidden="true">*</span></label>
+            <select class="form-select" id="q3-select" name="q3" required aria-describedby="q3-error q3-feedback">
+              <option value="">בחרו נתון…</option>
+              <option value="crossings">יש במסלול 6 מעברי חצייה מרומזרים</option>
+              <option value="time">משך המסלול (60 דק') ארוך מהזמן הזמין (40 דק')</option>
+              <option value="center">המסלול עובר במרכז העיר</option>
+            </select>
+            <p class="field-error" id="q3-error"></p>
+            <div class="q-feedback" id="q3-feedback"></div>
+          </div>
+
+          <!-- Q4: number input -->
+          <div class="quiz-block" id="q4">
+            <label for="q4-minutes" class="form-label q-title">4. כמה דקות תתכננו לאימון במסלול C, כולל מרווח למנוחה ולמשוב? <span aria-hidden="true">*</span></label>
+            <p class="small-note" id="q4-hint">מספר שלם בין 1 ל-120.</p>
+            <input type="number" class="form-control minutes-input" id="q4-minutes" name="q4" min="1" max="120" step="1" inputmode="numeric" required aria-describedby="q4-hint q4-error q4-feedback">
+            <p class="field-error" id="q4-error"></p>
+            <div class="q-feedback" id="q4-feedback"></div>
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn btn-primary btn-lg">בדיקת התשובות</button>
+            <button type="button" class="btn btn-outline-primary btn-lg" id="resetQuizBtn">ניקוי הטופס</button>
+          </div>
+        </form>
+
+        <div id="quizResult" class="result-card" aria-live="polite" tabindex="-1" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <a class="brand brand-footer" href="#main">
+            <img class="brand-logo" src="assets/logo.jpeg" alt="המרכז הישראלי לכלבי נחייה" width="158" height="64">
+          </a>
+          <p class="mt-2">יחידת למידה: בוחרים מסלול לאימון יומי</p>
+        </div>
+        <nav class="col-md-4" aria-label="ניווט בכותרת התחתונה">
+          <h2 class="footer-title">חלקי היחידה</h2>
+          <ul class="footer-links">
+            <li><a href="#goal">מטרת האימון</a></li>
+            <li><a href="#environment">קריאת הסביבה</a></li>
+            <li><a href="#conditions">זמן ותנאים</a></li>
+            <li><a href="#case">המקרה והמסלולים</a></li>
+            <li><a href="#game">משחקון</a></li>
+            <li><a href="#quiz">טופס מסכם</a></li>
+          </ul>
+        </nav>
+        <div class="col-md-4">
+          <h2 class="footer-title">קרדיטים</h2>
+          <ul class="footer-credits">
+            <li>Bootstrap 5.3 (רישיון MIT)</li>
+            <li>גופנים: Heebo (רישיון SIL OFL), גברת לוין (אלף אלף אלף, רישיון SIL OFL)</li>
+            <li>לוגו: המרכז הישראלי לכלבי נחייה · המפה והאיורים צוירו ב-SVG עבור הפרויקט</li>
+            <li>פותח בסיוע כלי AI (Claude). פירוט בנספח התיעוד</li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 קבוצה 8 · קורס תכנות 3, HIT · עבור המרכז הישראלי לכלבי נחייה (לקוח מדומה)</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- LMS: pipwerks wrapper (unmodified), then our connection layer, then the site logic -->
+  <!-- Route comparison panel; the table is built from the route cards by practice-tools.js -->
+  <div class="offcanvas offcanvas-bottom route-compare" tabindex="-1" id="routeCompare" aria-labelledby="routeCompareTitle">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="routeCompareTitle">השוואת המסלולים</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="סגירה"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="routeCompareTable" class="table-responsive"></div>
+    </div>
+  </div>
+
+  <!-- Printable summary for the training coordinator; filled by practice-tools.js, shown only when printing -->
+  <section id="printSummary" class="print-summary" aria-label="סיכום להדפסה"></section>
+
+  <script src="SCORM_API_wrapper.js"></script>
+  <script src="scorm.js"></script>
+  <script src="practice-tools.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
