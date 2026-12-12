@@ -8,7 +8,7 @@
    Falls back to Heebo (Google Fonts), then the system sans-serif. */
 @font-face {
   font-family: "Gveret Levin";
-  src: local("Gveret Levin"), url("assets/fonts/GveretLevin-Regular.ttf") format("truetype");
+  src: local("Gveret Levin"), url("assets/fonts/gveret-levin-regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }

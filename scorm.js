@@ -26,7 +26,7 @@ const QUIZ_INTERACTIONS = [
   { key: "q1", id: "Q1_route_choice", type: "choice", weighting: 1, pattern: "c",
     letters: { A: "a", B: "b", C: "c" } },
   { key: "q2", id: "Q2_departure_factors", type: "choice", weighting: 1, pattern: "a,c,d,f",
-    letters: { heat: "a", cafe: "b", crossings: "c", time: "d", view: "e", energy: "f" } },
+    letters: { heat: "a", exam: "b", crossings: "c", time: "d", morning: "e", energy: "f" } },
   { key: "q3", id: "Q3_route_b_disqualifier", type: "choice", weighting: 1, pattern: "b",
     letters: { crossings: "a", time: "b", center: "c" } },
   // Correct answer is a range (35-40); SCORM 1.2 numeric patterns are single values, so no pattern

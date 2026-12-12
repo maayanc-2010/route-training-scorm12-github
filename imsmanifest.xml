@@ -35,9 +35,10 @@
       <file href="scorm.js"/>
       <file href="practice-tools.js"/>
       <file href="SCORM_API_wrapper.js"/>
+      <file href="README.md"/>
       <file href="assets/logo.jpeg"/>
       <file href="assets/favicon.png"/>
-      <file href="assets/fonts/GveretLevin-Regular.ttf"/>
+      <file href="assets/fonts/gveret-levin-regular.ttf"/>
       <file href="assets/fonts/OFL.txt"/>
     </resource>
   </resources>
